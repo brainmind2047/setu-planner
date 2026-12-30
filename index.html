@@ -1007,7 +1007,7 @@ async function restore(file){if(!file)return;try{const j=JSON.parse(await file.t
  dlg.close();toast(ok.length+' entries restored')}catch(e){toast('That file is not a Setu backup.')}}
 
 /* ---------- Google sign-in + Firebase ---------- */
-const CFG={apiKey:"__API_KEY__",authDomain:"__AUTH_DOMAIN__",projectId:"__PROJECT_ID__",storageBucket:"__BUCKET__",messagingSenderId:"__SENDER__",appId:"__APP_ID__"};
+const CFG={apiKey:"AIzaSyBap1XvilhRCi8DzOwm_OW7hC5DVXlMJDw",authDomain:"setu-planner.firebaseapp.com",projectId:"setu-planner",storageBucket:"setu-planner.firebasestorage.app",messagingSenderId:"224058779488",appId:"1:224058779488:web:87cf3184d67705aa4fa005"};
 const ban=t=>{$('#banner').innerHTML=t?`<div>${t}</div>`:''};
 const login=$('#login'),lerr=$('#lerr');
 let auth=null,fdb=null,unsub=null;
