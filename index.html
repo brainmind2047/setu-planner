@@ -1018,7 +1018,7 @@ if(!window.firebase||CFG.apiKey.startsWith('__')){
  $('#gsign').onclick=startDemo;
 }else{
  firebase.initializeApp(CFG);auth=firebase.auth();fdb=firebase.firestore();
- try{fdb.settings({ignoreUndefinedProperties:true})}catch(e){}
+ try{fdb.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
  fdb.enablePersistence({synchronizeTabs:true}).catch(()=>{});
  const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});
  $('#gsign').onclick=async()=>{showErr('');try{await auth.signInWithPopup(prov)}catch(e){
