@@ -518,6 +518,8 @@ const F={
  countdown:{t:'Countdown',f:[['title','text','Counting down to'],['date','date','Date']]},
  list:{t:'List',f:[['title','text','List name'],['emoji','text','Emoji (optional)']]},
  li:{t:'List item',f:[['text','text','Item'],['list','sel','List',of('list')]]},
+ tracker:{t:'Tool',f:[['name','text','Name'],['emoji','text','Emoji'],['type','sel','Type',opt([['daily','Daily count (milk, newspaper, maid…)'],['monthly','Monthly list (grocery, medicines, bills…)'],['expense','Spending category (fuel, eating out…)']])],['unit','text','Unit (L, copy, can, day…)'],['step','num','Step for + / −'],['rate','num','Price per unit'],['def','num','Usual quantity per day'],['cat','sel','Expense category',opt(['Household','Milk','Groceries','Fuel & transport','Food & dining','Bills & recharge','Education','Health','Business tools','Marketing','Travel','Shopping','Family','Other'])],['budget','num','Monthly budget (optional)'],['onDay','sel','Show on day page',opt([['yes','Yes'],['no','No']])]]},
+ titem:{t:'Item',f:[['text','text','Item'],['qty','text','Quantity (e.g. 2 kg)'],['price','num','Price']]},
  contact:{t:'Contact',f:[['name','text','Name'],['phone','text','Phone'],['email','text','Email'],['address','area2','Address'],['bday','date','Birthday (optional)'],['note','text','Note / relation']]},
  event:{t:'Event',f:[['title','text','Event'],['date','date','Date'],['time','time','Time'],['area','sel','Area',opt(AL)],['note','text','Note']]},
  goal:{t:'Goal',f:[['title','text','Goal'],['area','sel','Area',opt(AL)],['target','num','Target'],['current','num','Current'],['unit','text','Unit (students, words, ₹…)'],['deadline','date','Deadline'],['q1','text','Q1 milestone'],['q2','text','Q2 milestone'],['q3','text','Q3 milestone'],['q4','text','Q4 milestone']]},
@@ -544,7 +546,7 @@ const of_=k=>items.filter(x=>x.k===k);
 const byId=id=>items.find(x=>x.id===id);
 const nm=id=>{const x=byId(id);return x?(x.name||x.title||x.code):''};
 const settings=()=>{const s=byId('settings')||{};window.__setu_settings=s;return s};
-const SECS=[['school','Teaching at school'],['classes','Tuition / online classes'],['trading','Trading & investing'],['counselling','Counselling or coaching clients'],['books','Writing books'],['website','Building a website or business'],['travel','Travel planning'],['money','Money & expenses'],['milk','Milk / daily delivery record']];
+const SECS=[['school','Teaching at school'],['classes','Tuition / online classes'],['trading','Trading & investing'],['counselling','Counselling or coaching clients'],['books','Writing books'],['website','Building a website or business'],['travel','Travel planning'],['money','Money & expenses']];
 const has=k=>{const s=settings().sections;return !Array.isArray(s)||s.includes(k)};
 function occurs(x,d){if(!x.repeat)return x.due===d;if(!x.due||d<x.due)return false;const a=pd(x.due),b=pd(d);
  switch(x.repeat){case 'Daily':return true;case 'Weekdays':return b.getDay()%6!==0;case 'Weekly':return a.getDay()===b.getDay();case 'Monthly':return a.getDate()===b.getDate();case 'Yearly':return a.getDate()===b.getDate()&&a.getMonth()===b.getMonth()}return false}
@@ -615,16 +617,16 @@ function taskRow(x,d){d=typeof d==='string'?d:(x.repeat?today():x.due);const dn=
 const blkBtn=b=>`<button class="blk" data-edit="${b.id}" style="background:${AREAS[b.area]||'#555'}"><span>${esc(b.title)}</span><small>${esc(fmtTm(b.start))}${b.end?'–'+esc(fmtTm(b.end)):''}</small></button>`;
 
 /* ---------- state ---------- */
-const ALLTABS=[['day','Today','#f6c9a0'],['month','Month','#f3e08a'],['year','Year','#c9e3a4'],['week','Week','#a9dcd0'],['habits','Habits','#a8cdea'],['notebook','Notebook','#c8bdf0'],['lists','Lists','#f7d6a8'],['diary','Diary','#e6c9a8'],['goals','Goals','#eec0df'],['work','Work','#f4b9b2'],['travel','Travel','#9fd8e6'],['money','Money','#d8d2c4']];
-const tabs=()=>{const hid=ST('tabsHidden',[]),ord=ST('tabOrder',[]);const t=ALLTABS.filter(([k])=>(k==='travel'?has('travel'):k==='money'?(has('money')||has('milk')):true)&&(k==='day'||!hid.includes(k)));const ix=k=>k==='day'?-1:(ord.indexOf(k)<0?99:ord.indexOf(k));return t.sort((a,b)=>ix(a[0])-ix(b[0]))};
+const ALLTABS=[['day','Today','#f6c9a0'],['month','Month','#f3e08a'],['year','Year','#c9e3a4'],['week','Week','#a9dcd0'],['habits','Habits','#a8cdea'],['notebook','Notebook','#c8bdf0'],['lists','Lists','#f7d6a8'],['diary','Diary','#e6c9a8'],['tools','Trackers','#bfe3c0'],['goals','Goals','#eec0df'],['work','Work','#f4b9b2'],['travel','Travel','#9fd8e6'],['money','Money','#d8d2c4']];
+const tabs=()=>{const hid=ST('tabsHidden',[]),ord=ST('tabOrder',[]);const t=ALLTABS.filter(([k])=>(k==='travel'?has('travel'):k==='money'?has('money'):true)&&(k==='day'||!hid.includes(k)));const ix=k=>k==='day'?-1:(ord.indexOf(k)<0?99:ord.indexOf(k));return t.sort((a,b)=>ix(a[0])-ix(b[0]))};
 let curDate=today(),mCur=today().slice(0,7),yCur=new Date().getFullYear(),wCur=monday(today()),hCur=today().slice(0,7),milkM=today().slice(0,7),workSub='classes',moneySub='overview',pageId='';
 const V={};
 
 /* ---------- day page ---------- */
 const FACES=['😞','🙁','😐','🙂','😄'];
 function quoteFor(d){const all=QUOTES.concat(of_('quote').map(q=>[q.text,q.author||'']));const doy=dd(d,d.slice(0,4)+'-01-01');const i=((doy+qShift)%all.length+all.length)%all.length;return all[i]}
-const DCARDS=[['top','Top 3 for today'],['hours','Hour by hour'],['todo','To-do'],['also','Also on this day'],['habits','Habits'],['mood','Mood & water'],['tomorrow','For tomorrow'],['coming','Coming up'],['focus','Focus timer'],['milk','Milk'],['log','Today’s record'],['grat','Grateful for'],['notes','Notes & journal']];
-const dcOrder=()=>{const o=ST('dayCards',null);return Array.isArray(o)?o:DCARDS.map(x=>x[0])};
+const DCARDS=[['top','Top 3 for today'],['hours','Hour by hour'],['todo','To-do'],['also','Also on this day'],['habits','Habits'],['mood','Mood & water'],['tomorrow','For tomorrow'],['coming','Coming up'],['focus','Focus timer'],['tools','Trackers'],['log','Today’s record'],['grat','Grateful for'],['notes','Notes & journal']];
+const dcOrder=()=>{const o=ST('dayCards',null);return Array.isArray(o)?o.map(k=>k==='milk'?'tools':k):DCARDS.map(x=>x[0])};
 function hourCard(d,blocks,evs){const a=Number(ST('dayStart',6)),b=Number(ST('dayEnd',22));const nowH=d===today()?new Date().getHours():-1;
  const at=h=>[...evs.filter(e=>e.time&&Number(e.time.slice(0,2))===h).map(e=>`<button class="blk" data-edit="${e.id}" style="background:${AREAS[e.area]||'#0f4c5c'}"><span>${esc(e.title)}</span><small>${esc(fmtTm(e.time))}</small></button>`),...blocks.filter(x=>x.start&&Number(x.start.slice(0,2))===h).map(blkBtn)];
  const early=[...evs.filter(e=>!e.time).map(e=>`<button class="blk" data-edit="${e.id}" style="background:${AREAS[e.area]||'#0f4c5c'}"><span>${esc(e.title)}</span><small>all day</small></button>`)];
@@ -643,7 +645,7 @@ function logCard(d){const L=[];const sum=(k,f)=>of_(k).filter(f);
  if(tro.length)L.push(['📈 Trades opened',tro.map(t=>t.symbol).join(', ')]);
  if(trc.length)L.push(['📉 Trades closed',inr(trc.reduce((a,t)=>a+tradePL(t),0))]);
  if(tx.length)L.push(['✈ Trip spend',inr(tx.reduce((a,e)=>a+num(e.amount),0))]);
- if(num(dy.milk))L.push(['🥛 Milk',num(dy.milk)+' L']);
+ trackers().filter(t=>t.type==='daily').forEach(t=>{const v=tv(t,d);if(v)L.push([(t.emoji||'•')+' '+t.name,v+' '+(t.unit||'')])});
  if(num(dy.focus))L.push(['⏱ Focused',num(dy.focus)+' min']);
  if(doneT)L.push(['✅ Tasks done',doneT]);
  if(hb.length)L.push(['🔁 Habits',hd+' of '+hb.length]);
@@ -669,7 +671,8 @@ V.day=()=>{
   tomorrow:()=>card('For tomorrow',(yt&&d===t?`<div class="fromy"><b>From yesterday:</b> ${esc(yt)}</div>`:'')+`<textarea class="note" data-live data-dayf="tmr" rows="3" placeholder="Things to remember or carry over to tomorrow…">${esc(dy.tmr||'')}</textarea>`),
   coming:()=>comingUp(d),
   focus:()=>focusCard(d),
-  milk:()=>has('milk')?card('Milk',`<div class="step"><button data-milk="-0.5" aria-label="Less">−</button><b>${milk} L</b><button data-milk="0.5" aria-label="More">+</button><span style="color:var(--mute);font-size:14px">${rate?inr(milk*rate)+' at '+inr(rate)+'/L':'<a href="#money" data-msub="milk">set rate</a>'}</span></div>`):'',
+  tools:()=>toolsCard(d),
+  _milk:()=>has('milk')?card('Milk',`<div class="step"><button data-milk="-0.5" aria-label="Less">−</button><b>${milk} L</b><button data-milk="0.5" aria-label="More">+</button><span style="color:var(--mute);font-size:14px">${rate?inr(milk*rate)+' at '+inr(rate)+'/L':'<a href="#money" data-msub="milk">set rate</a>'}</span></div>`):'',
   log:()=>logCard(d),
   grat:()=>card('Grateful for',`<textarea class="note" data-live data-dayf="grat" rows="3" placeholder="Three good things today…">${esc(dy.grat||'')}</textarea>`),
   notes:()=>card('Notes & journal',`<textarea class="note" data-live data-dayf="note" rows="5" placeholder="Thoughts, ideas, what happened today…">${esc(dy.note||'')}</textarea>`)};
@@ -818,6 +821,49 @@ function diaryBm(){const ds=of_('day').filter(x=>x.bm).sort((a,b)=>(b.date||'').
  <div class="grid">${card('Days',ds.map(x=>`<div class="row click" data-day="${x.date}"><span class="t">${esc(pd(x.date).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}<small>${esc((x.top||[]).filter(Boolean).join(' · ')||x.note||'')}</small></span><span>${esc(x.sticker||'')}</span></div>`).join('')||empty('No bookmarked days yet.'))}
  ${card('Notebook pages',ps.map(p=>`<div class="row click" data-page="${p.id}"><span class="t">${esc(p.title||'Untitled')}</span></div>`).join('')||empty('No bookmarked pages yet.'))}</div>`}
 
+/* ---------- trackers / tools ---------- */
+const TOOLS=[['🥛','Milk','daily',{unit:'L',step:0.5,def:1,cat:'Milk'}],['📰','Newspaper','daily',{unit:'copy',step:1,def:1,cat:'Household'}],['💧','Water can','daily',{unit:'can',step:1,def:0,cat:'Household'}],['🧹','Maid / cook','daily',{unit:'day',step:1,def:1,cat:'Household'}],['🥚','Eggs / bread','daily',{unit:'pc',step:1,def:0,cat:'Groceries'}],
+ ['🛒','Monthly grocery','monthly',{cat:'Groceries'}],['💊','Medicines','monthly',{cat:'Health'}],['🧾','Bills & recharges','monthly',{cat:'Bills & recharge'}],['🎁','Shopping list','monthly',{cat:'Shopping'}],
+ ['⛽','Fuel','expense',{cat:'Fuel & transport'}],['🍽️','Eating out','expense',{cat:'Food & dining'}],['💸','Daily expenses','expense',{cat:'Other'}],['📚','Education','expense',{cat:'Education'}]];
+const trackers=()=>of_('tracker').sort((a,b)=>(a.at||0)-(b.at||0));
+const tv=(t,d)=>{const dy=dayDoc(d)||{};return t.legacy==='milk'?num(dy.milk):num((dy.t||{})[t.id])};
+function setTv(t,d,v,quiet){v=Math.max(0,Math.round(v*100)/100);if(t.legacy==='milk')patchDay(d,{milk:v},quiet);else{const dy=dayDoc(d)||{};patchDay(d,{t:{...(dy.t||{}),[t.id]:v}},quiet)}}
+const tPaid=(t,mk)=>of_('expense').find(e=>(e.trk===t.id&&e.tmonth===mk)||(t.legacy==='milk'&&e.milkMonth===mk));
+let toolSel='',toolM=today().slice(0,7);
+function toolsCard(d){const ts=trackers().filter(t=>t.onDay!=='no');if(!ts.length)return '';
+ return card('Trackers',ts.map(t=>{const lab=`<span class="t">${esc(t.emoji||'')} ${esc(t.name)}</span>`;
+  if(t.type==='daily'){const v=tv(t,d);return `<div class="row">${lab}<div class="step"><button data-tq="${t.id}|${d}|-1" aria-label="Less">−</button><b style="font-size:20px;min-width:64px">${v} ${esc(t.unit||'')}</b><button data-tq="${t.id}|${d}|1" aria-label="More">+</button></div></div>`}
+  if(t.type==='expense'){const tot=of_('expense').filter(e=>e.date===d&&e.cat===t.cat).reduce((a,e)=>a+num(e.amount),0);return `<div class="row">${lab}<span style="color:var(--mute);font-size:13px">${tot?inr(tot)+' today':''}</span><input type="number" inputmode="decimal" placeholder="Amount" data-tqe="${t.id}" style="width:96px;min-height:38px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:0 8px;font-size:16px"></div>`}
+  const mk=d.slice(0,7),it=of_('titem').filter(i=>i.tracker===t.id&&i.month===mk),left=it.filter(i=>!i.done).length;return `<div class="row click" data-tool="${t.id}">${lab}<span class="pill">${it.length?left+' to buy · '+inr(it.reduce((a,i)=>a+num(i.price),0)):'open list'}</span></div>`}).join(''),`<button class="btn sm" data-go="tools">Manage</button>`)}
+V.tools=()=>{const ts=trackers();if(!toolSel||!byId(toolSel))toolSel=(ts[0]||{}).id||'';const t=byId(toolSel);
+ return `<div class="tools"><h2>Trackers</h2><button class="btn sm pri" id="addtool">+ Add a tool</button></div>
+ <p style="color:var(--mute);margin:-6px 0 12px">Add only what you need: daily counts like milk or newspaper, monthly lists like grocery, or spending categories like fuel. Choose which ones appear on your day page.</p>
+ <div class="chips">${ts.map(x=>`<button class="chip" aria-pressed="${x.id===toolSel}" data-tsel="${x.id}">${esc(x.emoji||'')} ${esc(x.name)}</button>`).join('')}</div>
+ ${t?toolPanel(t):card('No tools yet',empty('Tap “+ Add a tool” to pick milk, newspaper, grocery list, fuel and more.'))}`};
+function monthNav(attr){const [y,m]=toolM.split('-').map(Number),pm=iso(new Date(y,m-2,1)).slice(0,7),nm2=iso(new Date(y,m,1)).slice(0,7);return `<div class="mhead"><button class="navbtn" data-${attr}="${pm}" aria-label="Previous month">‹</button><h2 style="font-size:26px">${MONF[m-1]} <em>${y}</em></h2><button class="navbtn" data-${attr}="${nm2}" aria-label="Next month">›</button></div>`}
+function toolPanel(t){const [y,m]=toolM.split('-').map(Number),n=new Date(y,m,0).getDate(),td=today();
+ const head=`<div class="tools" style="margin-top:8px"><span style="font-size:22px;font-weight:800">${esc(t.emoji||'')} ${esc(t.name)}</span><span style="flex:1"></span><button class="btn sm" data-tonday="${t.id}">${t.onDay==='no'?'Show on day page':'On day page ✓'}</button><button class="btn sm" data-edit="${t.id}">Edit</button></div>`;
+ if(t.type==='daily'){let Q=0;const rows=[];for(let i=1;i<=n;i++){const d=toolM+'-'+pad(i),v=tv(t,d);Q+=v;if(d<=td||v)rows.push([d,v])}
+  const rate=num(t.rate),paid=tPaid(t,toolM);
+  return head+monthNav('tm')+`<div class="kpis">${kpi(Q+' '+(t.unit||''),'Total this month')}${kpi(rate?inr(Q*rate):'—','Bill'+(rate?' at '+inr(rate)+'/'+(t.unit||'unit'):''),paid?'good':'')}${kpi(paid?'Paid':'Not paid','Status',paid?'good':'hot')}</div>
+  <section class="card" style="margin-bottom:14px"><div class="quickrow" style="margin:0"><button class="btn sm" data-tfill="${t.id}">Fill empty days with ${num(t.def)} ${esc(t.unit||'')}</button><button class="btn sm ${paid?'':'pri'}" data-tpay="${t.id}">${paid?'Undo paid':'Mark bill paid'}</button></div><small style="color:var(--mute)">Set the price and usual quantity with Edit. Marking paid adds the bill to Money → expenses.</small></section>
+  ${card('Daily record',rows.reverse().map(([d,v])=>`<div class="row"><span class="t">${esc(pd(d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}))}</span><div class="step"><button data-tq="${t.id}|${d}|-1" aria-label="Less">−</button><b style="font-size:20px;min-width:64px">${v} ${esc(t.unit||'')}</b><button data-tq="${t.id}|${d}|1" aria-label="More">+</button></div></div>`).join('')||empty('No days yet this month.'))}`}
+ if(t.type==='monthly'){const it=of_('titem').filter(i=>i.tracker===t.id&&i.month===toolM).sort((a,b)=>(!!a.done-!!b.done)||(a.at-b.at));const tot=it.reduce((a,i)=>a+num(i.price),0),bud=num(t.budget),paid=tPaid(t,toolM);
+  return head+monthNav('tm')+`<div class="kpis">${kpi(it.length,'Items')}${kpi(it.filter(i=>i.done).length+' / '+it.length,'Bought')}${kpi(inr(tot),bud?'of '+inr(bud)+' budget':'Total',bud&&tot>bud?'hot':'')}</div>
+  ${bud?`<div style="margin-bottom:14px">${bar(tot/bud)}</div>`:''}
+  ${card('List',it.map(i=>`<div class="row ${i.done?'done':''}"><button class="chk ${i.done?'on':''}" data-done="${i.id}">${i.done?'✓':''}</button><span class="t click" data-edit="${i.id}" style="cursor:pointer">${esc(i.text)}${i.qty?`<small>${esc(i.qty)}</small>`:''}</span><span class="amt">${num(i.price)?inr(i.price):''}</span></div>`).join('')+
+   `<div class="newtask"><input class="lined" id="newti" placeholder="Item (e.g. Atta 10 kg)" enterkeyhint="next" style="flex:2"><input class="lined" id="newtp" type="number" inputmode="decimal" placeholder="Price" style="flex:1" enterkeyhint="done"></div>
+   <div class="quickrow"><button class="btn sm" data-tcopy="${t.id}">Copy last month’s items</button>${tot?`<button class="btn sm ${paid?'':'pri'}" data-tpay="${t.id}">${paid?'Undo: remove from expenses':'Add '+inr(tot)+' to expenses'}</button>`:''}</div>`)}`}
+ const ex=of_('expense').filter(e=>e.cat===t.cat&&(e.date||'').startsWith(toolM)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));const tot=ex.reduce((a,e)=>a+num(e.amount),0),bud=num(t.budget);
+ return head+monthNav('tm')+`<div class="kpis">${kpi(inr(tot),bud?'of '+inr(bud)+' budget':'Spent this month',bud&&tot>bud?'hot':'')}${kpi(ex.length,'Entries')}</div>${bud?`<div style="margin-bottom:14px">${bar(tot/bud)}</div>`:''}
+ ${card('Spending · '+(t.cat||''),`<div class="newtask" style="margin-bottom:8px"><input class="lined" id="tqa" type="number" inputmode="decimal" placeholder="Amount" style="flex:1"><input class="lined" id="tqn" placeholder="Note (optional)" style="flex:2"><button class="btn sm pri" data-tqadd="${t.id}">Add</button></div>`+ex.map(e=>`<div class="row click" data-edit="${e.id}"><span class="t">${esc(e.what||t.name)}<small>${esc(fmtD(e.date))}${e.mode?' · '+esc(e.mode):''}</small></span><span class="amt">${inr(e.amount)}</span></div>`).join(''))}`}
+function toolGallery(){if(dlg.open)dlg.close();frm.onsubmit=e=>e.preventDefault();
+ const grp=(ty,l)=>`<b style="font-size:14px;color:var(--mute)">${l}</b><div class="kinds">${TOOLS.filter(x=>x[2]===ty).map(([em,nm2],i)=>`<button type="button" data-tpl="${esc(nm2)}">${em} ${esc(nm2)}</button>`).join('')}</div>`;
+ frm.innerHTML=`<h2>Add a tool</h2>${grp('daily','Daily count')}${grp('monthly','Monthly list')}${grp('expense','Spending category')}<div class="acts"><button type="button" class="btn" id="tcustom">Make my own</button><button type="button" class="btn" id="fcancel">Close</button></div>`;
+ $('#fcancel').onclick=()=>dlg.close();$('#tcustom').onclick=()=>{dlg.close();openForm('tracker',{k:'tracker',type:'daily',step:1,onDay:'yes',cat:'Household'})};
+ frm.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{const tp=TOOLS.find(x=>x[1]===b.dataset.tpl);dlg.close();const id='trk-'+rid();toolSel=id;toolM=today().slice(0,7);save({id,k:'tracker',emoji:tp[0],name:tp[1],type:tp[2],...tp[3],onDay:tp[2]==='monthly'?'no':'yes'});if(location.hash!=='#tools')location.hash='tools';toast(tp[1]+' added')});
+ dlg.showModal()}
+
 /* ---------- goals ---------- */
 V.goals=()=>{const g=of_('goal');
  return `<div class="tools"><h2>Goals</h2>${addB('goal')}</div>
@@ -898,7 +944,7 @@ V.travel=()=>{const tp=sortD(of_('trip'),'start',1);const t=today();if(!tripSel|
 };
 
 /* ---------- money ---------- */
-V.money=()=>{const ch=[['overview','Income & expenses'],['milk','Milk recorder']].filter(([k])=>has(k==='overview'?'money':'milk'));if(!ch.some(([k])=>k===moneySub))moneySub=(ch[0]||['overview'])[0];return `<div class="chips">${ch.length>1?ch.map(([k,l])=>`<button class="chip" aria-pressed="${k===moneySub}" data-msub="${k}">${l}</button>`).join(''):''}</div>${moneySub==='milk'?milkView():moneyView()}`};
+V.money=()=>{const ch=[['overview','Income & expenses']];moneySub='overview';if(!ch.some(([k])=>k===moneySub))moneySub=(ch[0]||['overview'])[0];return `<div class="chips">${ch.length>1?ch.map(([k,l])=>`<button class="chip" aria-pressed="${k===moneySub}" data-msub="${k}">${l}</button>`).join(''):''}</div>${moneySub==='milk'?milkView():moneyView()}`};
 function moneyView(){const ms=MON.map((_,i)=>month(i));const tot=ms.reduce((a,m)=>({inc:a.inc+m.inc,exp:a.exp+m.exp}),{inc:0,exp:0});
  const cats={};of_('expense').filter(e=>e.date&&e.date.startsWith(year+'')).forEach(e=>cats[e.cat]=(cats[e.cat]||0)+num(e.amount));const cm=Math.max(1,...Object.values(cats));
  const ex=sortD(of_('expense').concat(of_('income')));
@@ -994,7 +1040,7 @@ function openForm(k,obj={}){
  if(dlg.open)dlg.close();const d=F[k];const o={...obj};
  if(!obj.id){o.k=k;const vd=(location.hash.startsWith('#day')?curDate:today());
   if(d.f.some(f=>f[0]==='date'))o.date=vd;if(k==='task'){o.pri='Medium';o.due=vd;o.area='Personal'}if(k==='student'||k==='client')o.status='Active';if(k==='session')o.paid='Yes';if(k==='trade'){o.paper='Yes';o.side='Buy'}if(k==='trip')o.status='Planning';
-  if(['texp','itin','pack'].includes(k)&&tripSel)o.trip=tripSel;if(k==='expense')o.mode='UPI';if(k==='block')o.day=DAYS[(pd(vd).getDay()+6)%7];if(k==='event')o.area='Personal';if(k==='li'&&listSel)o.list=listSel;if(k==='bday')o.type='Birthday';if(k==='countdown')o.date=''}
+  if(['texp','itin','pack'].includes(k)&&tripSel)o.trip=tripSel;if(k==='expense')o.mode='UPI';if(k==='block')o.day=DAYS[(pd(vd).getDay()+6)%7];if(k==='event')o.area='Personal';if(k==='li'&&listSel)o.list=listSel;if(k==='tracker'){o.type='daily';o.step=1;o.onDay='yes';o.cat='Household'}if(k==='bday')o.type='Birthday';if(k==='countdown')o.date=''}
  if(k==='session'&&!obj.id){const c=of_('client')[0];if(c){o.client=c.id;o.fee=c.fee}}
  frm.innerHTML=`<h2>${obj.id?'Edit':'Add'} ${esc(d.t.toLowerCase())}</h2>`+d.f.map(([n,ty,l,op])=>{const v=o[n]??'';const id='f_'+n;
   if(ty==='sel'){const ops=op();return `<label for="${id}">${esc(l)}<select id="${id}" name="${n}"><option value=""></option>${ops.map(x=>{const [val,lab]=Array.isArray(x)?x:[x,x];return `<option value="${esc(val)}" ${val===v?'selected':''}>${esc(lab)}</option>`}).join('')}</select></label>`}
@@ -1022,7 +1068,7 @@ function newPage(){const id=rid();save({id,k:'page',title:'',paper:'dot',date:to
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
+ const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],[data-tsel],[data-tool],[data-tm],[data-tq],[data-tonday],[data-tfill],[data-tpay],[data-tcopy],[data-tqadd],#addtool,[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
  const ds=g.dataset;
  if(g.closest('#dlg')&&(ds.day||ds.page||ds.go||ds.list))dlg.close();
  if(g.id==='quick')return chooser();
@@ -1036,6 +1082,19 @@ document.addEventListener('click',e=>{
  if(g.id==='so2'){auth&&auth.signOut();return}
  if(g.id==='resetset'){if(ds.sure){const s=settings();chSet({style:null,accent:null,fs:null,paperbg:null,theme:null,dayCards:null,tabOrder:null,tabsHidden:null,chLang:null,quotes:null,holidays:null,showInk:null,inkPaper:null,dayCols:null,waterGoal:null,dayStart:null,dayEnd:null,focus:null,weekStart:null,time12:null,dateFmt:null,start:null});toast('Look and layout reset')}else{ds.sure=1;g.textContent='Tap again'}return}
  if(ds.dsub){diarySub=ds.dsub;render();return}
+ if(g.id==='addtool')return toolGallery();
+ if(ds.tsel){toolSel=ds.tsel;render();return}
+ if(ds.tool){toolSel=ds.tool;toolM=curDate.slice(0,7);location.hash='tools';return}
+ if(ds.tm){toolM=ds.tm;render();return}
+ if(ds.tq){const [id,d,dir]=ds.tq.split('|');const t=byId(id);if(t)setTv(t,d,tv(t,d)+Number(dir)*(num(t.step)||1));return}
+ if(ds.tonday){const t=byId(ds.tonday);if(t)save({...t,onDay:t.onDay==='no'?'yes':'no'});return}
+ if(ds.tfill){const t=byId(ds.tfill);if(!t)return;const def=num(t.def);if(!def){toast('Set the usual quantity first (Edit).');return}const [y,m]=toolM.split('-').map(Number),n=new Date(y,m,0).getDate(),td=today();let c=0;for(let i=1;i<=n;i++){const d=toolM+'-'+pad(i);if(d<=td&&!tv(t,d)){setTv(t,d,def,true);c++}}render();toast(c?c+' days filled':'No empty days');return}
+ if(ds.tpay){const t=byId(ds.tpay);if(!t)return;const p=tPaid(t,toolM);if(p){del(p.id);return}const [y,m]=toolM.split('-').map(Number);let amt=0,what='';
+  if(t.type==='daily'){if(!num(t.rate)){toast('Set the price per unit first (Edit).');return}const n=new Date(y,m,0).getDate();let Q=0;for(let i=1;i<=n;i++)Q+=tv(t,toolM+'-'+pad(i));amt=Math.round(Q*num(t.rate));what=t.name+' bill '+MON[m-1]+' ('+Q+' '+(t.unit||'')+')'}
+  else{amt=of_('titem').filter(i=>i.tracker===t.id&&i.month===toolM).reduce((a,i)=>a+num(i.price),0);what=t.name+' '+MON[m-1]}
+  save({k:'expense',cat:t.cat||'Household',what,amount:amt,mode:'UPI',date:today(),trk:t.id,tmonth:toolM});toast('Added to expenses');return}
+ if(ds.tcopy){const [y,m]=toolM.split('-').map(Number),pm=iso(new Date(y,m-2,1)).slice(0,7);const prev=of_('titem').filter(i=>i.tracker===ds.tcopy&&i.month===pm);if(!prev.length){toast('Nothing in last month’s list.');return}prev.forEach((i,k)=>save({k:'titem',tracker:i.tracker,month:toolM,text:i.text,qty:i.qty||'',price:i.price||'',at:Date.now()+k},true));render();toast(prev.length+' items copied');return}
+ if(ds.tqadd){const t=byId(ds.tqadd),a=num($('#tqa')?.value);if(!t||!a){toast('Enter an amount.');return}save({k:'expense',cat:t.cat||'Other',what:$('#tqn').value.trim()||t.name,amount:a,mode:'UPI',date:today()});toast('Added');return}
  if(ds.dyr){dyear=Number(ds.dyr);render();return}
  if(ds.addat){openForm('event',{k:'event',date:curDate,time:ds.addat,area:'Personal'});return}
  if(g.id==='stickbtn'){const d=curDate;if(dlg.open)dlg.close();frm.onsubmit=e=>e.preventDefault();frm.innerHTML=`<h2>Sticker for the day</h2><div class="stkgrid">${STICKERS.map(x=>`<button type="button" data-stk="${x}">${x}</button>`).join('')}</div><div class="acts"><button type="button" class="btn" data-stk="">Remove</button><button type="button" class="btn" id="fcancel">Close</button></div>`;$('#fcancel').onclick=()=>dlg.close();frm.querySelectorAll('[data-stk]').forEach(b=>b.onclick=()=>{dlg.close();patchDay(d,{sticker:b.dataset.stk})});dlg.showModal();return}
@@ -1112,7 +1171,9 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='milkRate'){setSetting({milkRate:Number(t.value)||0});render()}
  if(t.id==='milkDef'){setSetting({milkDefault:Number(t.value)||1});render()}
 });
-document.addEventListener('keydown',e=>{if(e.target.id==='newli'&&e.key==='Enter'&&e.target.value.trim()&&listSel){save({k:'li',list:listSel,text:e.target.value.trim()});setTimeout(()=>$('#newli')?.focus(),30);return}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&(e.target.id==='newti'||e.target.id==='newtp')){const tx=$('#newti').value.trim();if(!tx){$('#newti').focus();return}save({k:'titem',tracker:toolSel,month:toolM,text:tx,price:num($('#newtp').value)||''});setTimeout(()=>$('#newti')?.focus(),30);return}
+ if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.tqe){const t=byId(e.target.dataset.tqe),a=num(e.target.value);if(t&&a){save({k:'expense',cat:t.cat||'Other',what:t.name,amount:a,mode:'UPI',date:curDate});toast(inr(a)+' added to '+t.name)}return}if(e.target.id==='newli'&&e.key==='Enter'&&e.target.value.trim()&&listSel){save({k:'li',list:listSel,text:e.target.value.trim()});setTimeout(()=>$('#newli')?.focus(),30);return}
  if(e.target.id==='sq')return;if(e.target.id==='newtask'&&e.key==='Enter'&&e.target.value.trim()){save({k:'task',title:e.target.value.trim(),due:curDate,area:'Personal',pri:'Medium'});setTimeout(()=>$('#newtask')?.focus(),30)}});
 document.addEventListener('focusout',()=>setTimeout(flushRender,60));
 dlg.addEventListener('close',()=>setTimeout(flushRender,30));
@@ -1193,7 +1254,7 @@ function applyLook(){const r=document.documentElement,s=byId('settings')||{};win
 function chSet(ch){setSetting(ch);applyLook();render()}
 
 /* ---------- search ---------- */
-const KN={task:'Task',event:'Event',day:'Day page',lesson:'Lesson',trade:'Trade',page:'Notebook page',li:'List item',list:'List',quote:'Quote',goal:'Goal',trip:'Trip',itin:'Itinerary',client:'Client',session:'Session',book:'Book',student:'Student',batch:'Batch',expense:'Expense',income:'Income',bday:'Birthday',countdown:'Countdown',contact:'Contact',habit:'Habit',web:'Website step',review:'Review',block:'Routine'};
+const KN={task:'Task',event:'Event',day:'Day page',lesson:'Lesson',trade:'Trade',page:'Notebook page',li:'List item',list:'List',quote:'Quote',goal:'Goal',trip:'Trip',itin:'Itinerary',client:'Client',session:'Session',book:'Book',student:'Student',batch:'Batch',expense:'Expense',income:'Income',bday:'Birthday',countdown:'Countdown',contact:'Contact',tracker:'Tracker',titem:'List item',habit:'Habit',web:'Website step',review:'Review',block:'Routine'};
 function openSearch(){if(dlg.open)dlg.close();frm.onsubmit=e=>e.preventDefault();
  frm.innerHTML=`<h2>Search</h2><input id="sq" type="search" placeholder="Search tasks, notes, journal, trades, lists…" autocomplete="off" style="min-height:48px;border:1px solid var(--rule);border-radius:12px;padding:0 12px;font-size:17px;background:var(--card)"><div class="sres" id="sres"></div><div class="acts"><button type="button" class="btn" id="fcancel">Close</button></div>`;
  $('#fcancel').onclick=()=>dlg.close();dlg.showModal();const q=$('#sq');q.focus();
@@ -1255,7 +1316,7 @@ if(!window.firebase||CFG.apiKey.startsWith('__')){
   const timer=setTimeout(()=>{if(!live)ban('Still connecting… You can keep writing; it will save when you are back online.')},10000);
   unsub=col.onSnapshot(s=>{clearTimeout(timer);live=true;items=s.docs.map(d=>({...d.data(),id:d.id}));applyLook();
    Object.values(inks).forEach(i=>i.sync());ban('');if(isBusy())pending=true;else render();
-   if(!asked&&!s.metadata.fromCache){asked=true;if(!settings().onboarded)openSettings(true)}},e=>{clearTimeout(timer);ban('Could not load your diary: '+esc(e.code||e.message))});
+   if(!asked&&!s.metadata.fromCache){asked=true;const st=settings();if(!st.milkMigrated&&(st.milkRate||of_('day').some(x=>num(x.milk)))&&!of_('tracker').some(t=>t.legacy==='milk')){save({id:'trk-milk',k:'tracker',emoji:'🥛',name:'Milk',type:'daily',unit:'L',step:0.5,def:num(st.milkDefault)||1,rate:num(st.milkRate),cat:'Milk',legacy:'milk',onDay:'no'},true);setSetting({milkMigrated:true})}if(!settings().onboarded)openSettings(true)}},e=>{clearTimeout(timer);ban('Could not load your diary: '+esc(e.code||e.message))});
  });
 }
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
