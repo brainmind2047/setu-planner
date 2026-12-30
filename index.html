@@ -121,6 +121,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .bmabar img{width:34px;height:34px}
 .brand{display:flex;align-items:center;gap:8px}.bmamark{width:34px;height:34px;flex:none;background:#fff;border-radius:9px;padding:2px;box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .brand small{font-family:Nunito,sans-serif}
+.sitefoot{margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.sfbrand{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;margin-bottom:12px}.sfbrand img{width:24px;height:24px}
+.sflinks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.sflinks a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.sflinks b{display:block;font-size:14px}.sflinks span{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;margin:2px 0 4px}.sflinks em{font-style:normal;color:var(--teal);font-weight:700;font-size:12.5px}
+.sfcontact{text-align:center;margin-top:10px}.sfcontact a{color:var(--mute)}
+@media print{.sflinks,.sfcontact{display:none}}
 .bmafoot{text-align:center;color:var(--mute);font-size:13px;margin-top:28px;display:flex;align-items:center;justify-content:center;gap:8px}.bmafoot img{width:22px;height:22px}
 @media print{.bmafoot{display:flex!important}}
 :root[data-accent=bma]{--teal:#2E7D7A;--accl:#8fd3cf}
@@ -202,7 +209,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="login"><div class="lg"><div>
  <div class="bmabar"><img src="bma-mark.svg" alt="" width="40" height="40"><span><b>BMA</b> · Brain and Mind Academy</span></div>
  <h1>Setu</h1><p class="tag">सेतु · the bridge between your plans and your day.</p>
- <ul><li><b>🏹</b><span>A Ramcharitmanas chaupai with its meaning and a classic painting of Shri Ram or Hanuman every day</span></li>
+ <ul><li><b>🪔</b><span>Hindu calendar: tithi, Ekadashi, Amavasya, Purnima, vrats, sunrise and sunset</span></li>
+ <li><b>🏹</b><span>A Ramcharitmanas chaupai with its meaning and a classic painting of Shri Ram or Hanuman every day</span></li>
  <li><b>📖</b><span>A page for every day: top 3, schedule, to-dos, mood, journal and a daily quote</span></li>
  <li><b>✍️</b><span>Write and sketch with your Apple Pencil, stylus or finger</span></li>
  <li><b>📅</b><span>Month, year and week calendars, birthdays and countdowns</span></li>
@@ -215,13 +223,20 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </div>
 <div class="mock" aria-hidden="true"><div class="d">30</div><div style="font-family:Fraunces,serif;font-weight:700">Wednesday</div><div class="q">“One page a day is a book a year.”</div>
  <div class="l">✓ finish chapter 3</div><div class="l">✓ class 10 test paper</div><div class="l">call parents · 7 pm</div><div class="l"></div></div></div>
- <div class="lfoot"><b>Setu</b> is made by <b>Brain and Mind Academy (BMA)</b>.<br>Your entries are stored in Google Firebase, and the app only opens them for your own Google account.</div></div>
+ <div class="lfoot"><b>Setu</b> is made by <b>Brain and Mind Academy (BMA)</b> · <a href="https://www.brainmindacd.com/" target="_blank" rel="noopener" style="color:#ffe3a3">brainmindacd.com</a> · <a href="https://mindhug.space/" target="_blank" rel="noopener" style="color:#ffe3a3">mindhug.space</a><br>Your entries are stored in Google Firebase, and the app only opens them for your own Google account.</div></div>
 <div class="book">
  <div class="page">
   <div class="ptop"><div class="brand"><img src="bma-mark.svg" alt="BMA" class="bmamark"><span><span id="brand">Setu</span><small id="brandsub">by BMA</small></span></div><div class="r"><button class="hbtn" id="searchbtn" aria-label="Search">🔍</button><button class="addbtn" id="quick">+ Add</button><button class="hbtn" id="me" aria-label="Settings and account">⚙️</button></div></div>
   <div id="banner"></div>
   <main id="view"></main>
-  <div class="bmafoot"><img src="bma-mark.svg" alt="">Setu · a Brain and Mind Academy (BMA) product</div>
+  <footer class="sitefoot">
+   <div class="sfbrand"><img src="bma-mark.svg" alt="">Setu · a Brain and Mind Academy (BMA) product</div>
+   <div class="sflinks">
+    <a href="https://www.brainmindacd.com/" target="_blank" rel="noopener"><b>Brain & Mind Academy</b><span>One complete learning hub, one step at a time. Online Maths, Physics & Chemistry courses, timed tests and live 1-to-1 classes, Senior KG to Class 12.</span><em>brainmindacd.com ↗</em></a>
+    <a href="https://mindhug.space/" target="_blank" rel="noopener"><b>MindHug</b><span>Guidance for every age and stage. Free self-checks with instant plans: focus & exam stress, parenting, career change, life after 55, and Career Compass.</span><em>mindhug.space ↗</em></a>
+   </div>
+   <div class="sfcontact"><a href="https://wa.me/919621690900" target="_blank" rel="noopener">WhatsApp +91 96216 90900</a> · <a href="mailto:infosopaanhub@gmail.com">infosopaanhub@gmail.com</a></div>
+  </footer>
  </div>
  <nav class="tabs" id="nav" aria-label="Planner sections"></nav>
 </div>
@@ -513,6 +528,84 @@ function ramCard(d,q){const doy=dd(d,d.slice(0,4)+'-01-01')+Number(d.slice(0,4))
  <div><span class="kd">आज की चौपाई · ${esc(c[1])}</span><p class="ch">${esc(c[0]).replace('। ','।<br>')}</p>${ST('chLang','both')!=='en'?`<p class="hi">${esc(c[2])}</p>`:''}${ST('chLang','both')!=='hi'?`<p class="en">${esc(c[3])}</p>`:''}
  ${ST('quotes',true)!==false?`<div class="qq">“${esc(q[0])}”${q[1]?` <span>— ${esc(q[1])}</span>`:''}</div>`:''}<div class="qacts" style="display:flex;gap:6px;margin-top:8px"><button class="btn sm" data-qs="1">Another</button><button class="btn sm" data-add="quote">+ My own quote</button></div></div></section>`}
 
+/* ---------- panchang (Hindu calendar), computed on the device ---------- */
+const PJ={};
+(()=>{
+const R=Math.PI/180,n360=x=>((x%360)+360)%360,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R);
+const jd=ms=>ms/864e5+2440587.5;
+function sunLon(T){const L0=280.46646+36000.76983*T+0.0003032*T*T,M=357.52911+35999.05029*T-0.0001537*T*T;
+ const C=(1.914602-0.004817*T)*sn(M)+(0.019993-0.000101*T)*sn(2*M)+0.000289*sn(3*M);return n360(L0+C-0.00569-0.00478*sn(125.04-1934.136*T))}
+const MT=[[0,0,1,0,6288774],[2,0,-1,0,1274027],[2,0,0,0,658314],[0,0,2,0,213618],[0,1,0,0,-185116],[0,0,0,2,-114332],[2,0,-2,0,58793],[2,-1,-1,0,57066],[2,0,1,0,53322],[2,-1,0,0,45758],[0,1,-1,0,-40923],[1,0,0,0,-34720],[0,1,1,0,-30383],[2,0,0,-2,15327],[0,0,1,2,-12528],[0,0,1,-2,10980],[4,0,-1,0,10675],[0,0,3,0,10034],[4,0,-2,0,8548],[2,1,-1,0,-7888],[2,1,0,0,-6766],[1,0,-1,0,-5163],[1,1,0,0,4987],[2,-1,1,0,4036],[2,0,2,0,3994],[4,0,0,0,3861],[2,0,-3,0,3665],[0,1,-2,0,-2689],[2,0,-1,2,-2602],[2,-1,-2,0,2390],[1,0,1,0,-2348],[2,-2,0,0,2236],[0,1,2,0,-2120],[0,2,0,0,-2069]];
+function moonLon(T){const Lp=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,Mp=134.9633964+477198.8675055*T,F=93.2720950+483202.0175233*T,E=1-0.002516*T;
+ let s=0;for(const [d,m,mp,f,c] of MT){let v=c*sn(d*D+m*M+mp*Mp+f*F);if(m)v*=Math.abs(m)===2?E*E:E;s+=v}
+ const A1=119.75+131.849*T,A2=53.09+479264.29*T;s+=3958*sn(A1)+1962*sn(Lp-F)+318*sn(A2);
+ return n360(Lp+s/1e6-0.00478*sn(125.04-1934.136*T))}
+const Tc=ms=>(jd(ms)+69/86400-2451545)/36525;
+const elong=ms=>{const T=Tc(ms);return n360(moonLon(T)-sunLon(T))};
+const ayan=ms=>23.857+(jd(ms)-2451545)/365.25*0.013964;
+const sidSun=ms=>n360(sunLon(Tc(ms))-ayan(ms)),sidMoon=ms=>n360(moonLon(Tc(ms))-ayan(ms));
+const wrap=x=>{x=n360(x);return x>180?x-360:x};
+function newMoon(ms,dir){let t=ms-(dir<0?n360(elong(ms)):n360(360-elong(ms)))/12.19*864e5*(dir<0?1:-1);
+ for(let i=0;i<8;i++){t-=wrap(elong(t))/12.19*864e5}return t}
+function sunTime(y,m,d,lat,lon,rise){const N=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5),lh=lon/15,t=N+((rise?6:18)-lh)/24;
+ const M=0.9856*t-3.289;let L=n360(M+1.916*sn(M)+0.020*sn(2*M)+282.634);let RA=n360(Math.atan(0.91764*Math.tan(L*R))/R);
+ RA+=Math.floor(L/90)*90-Math.floor(RA/90)*90;RA/=15;const sd=0.39782*sn(L),cd=Math.cos(Math.asin(sd));
+ const ch=(cs(90.833)-sd*sn(lat))/(cd*cs(lat));if(ch>1||ch<-1)return null;let H=(rise?360-Math.acos(ch)/R:Math.acos(ch)/R)/15;
+ let UT=((H+RA-0.06571*t-6.622-lh)%24+24)%24;let ms=Date.UTC(y,m-1,d)+UT*36e5;
+ const lm=Date.UTC(y,m-1,d)-lon/15*36e5;while(ms<lm)ms+=864e5;while(ms>=lm+864e5)ms-=864e5;return ms}
+PJ.MON_HI=['चैत्र','वैशाख','ज्येष्ठ','आषाढ़','श्रावण','भाद्रपद','आश्विन','कार्तिक','मार्गशीर्ष','पौष','माघ','फाल्गुन'];
+PJ.MON_EN=['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartika','Margashirsha','Pausha','Magha','Phalguna'];
+PJ.TITHI_HI=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी'];
+PJ.TITHI_EN=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi'];
+PJ.NAK_HI=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वा भाद्रपद','उत्तरा भाद्रपद','रेवती'];
+PJ.NAK_EN=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+const EK=[['पापमोचनी','Papamochani','कामदा','Kamada'],['वरूथिनी','Varuthini','मोहिनी','Mohini'],['अपरा','Apara','निर्जला','Nirjala'],['योगिनी','Yogini','देवशयनी','Devshayani'],['कामिका','Kamika','श्रावण पुत्रदा','Shravana Putrada'],['अजा','Aja','परिवर्तिनी','Parivartini'],['इन्दिरा','Indira','पापांकुशा','Papankusha'],['रमा','Rama','देवउठनी','Devutthana'],['उत्पन्ना','Utpanna','मोक्षदा','Mokshada'],['सफला','Saphala','पौष पुत्रदा','Pausha Putrada'],['षटतिला','Shattila','जया','Jaya'],['विजया','Vijaya','आमलकी','Amalaki']];
+const PUR={0:['हनुमान जयंती','Hanuman Jayanti'],1:['बुद्ध पूर्णिमा','Buddha Purnima'],3:['गुरु पूर्णिमा','Guru Purnima'],4:['रक्षाबंधन','Raksha Bandhan'],6:['शरद पूर्णिमा','Sharad Purnima'],7:['कार्तिक पूर्णिमा','Kartik Purnima'],10:['माघ पूर्णिमा','Magha Purnima'],11:['होलिका दहन','Holika Dahan']};
+const cache=new Map();
+function tAt(ms){return Math.floor(elong(ms)/12)+1}
+function srise(d,loc){const [y,m,dd]=d.split('-').map(Number);return sunTime(y,m,dd,loc[0],loc[1],true)||Date.UTC(y,m-1,dd,0,30)}
+function sset(d,loc){const [y,m,dd]=d.split('-').map(Number);return sunTime(y,m,dd,loc[0],loc[1],false)||Date.UTC(y,m-1,dd,12,30)}
+const addDay=(d,n)=>{const [y,m,dd]=d.split('-').map(Number);const x=new Date(Date.UTC(y,m-1,dd+n));return x.toISOString().slice(0,10)};
+function monthInfo(ms){const a=newMoon(ms,-1),b=newMoon(ms,1);const r1=Math.floor(sidSun(a)/30),r2=Math.floor(sidSun(b)/30);return {am:(r1+1)%12,adhik:r1===r2}}
+PJ.day=function(d,loc){const key=d+'|'+loc;if(cache.has(key))return cache.get(key);
+ const sr=srise(d,loc),ss=sset(d,loc),t=tAt(sr),tn=tAt(srise(addDay(d,1),loc)),ty=tAt(srise(addDay(d,-1),loc));
+ const mi=monthInfo(sr),shukla=t<=15,pm=shukla?mi.am:(mi.am+1)%12;
+ const e=elong(sr);const ph=e<11?'🌑':e<79?'🌒':e<101?'🌓':e<169?'🌔':e<191?'🌕':e<259?'🌖':e<281?'🌗':e<349?'🌘':'🌑';
+ const vs=Number(d.slice(0,4))+((Number(d.slice(5,7))<=4&&mi.am>=8)?56:57);
+ const has=T=>(t===T&&ty!==T)||(t===T-1&&tn===T+1)||(T===30&&t===29&&tn===1)||(T===1&&t===30&&tn===2);
+ const night=T=>{const a=tAt(ss+3*36e5),b=tAt(sset(addDay(d,-1),loc)+3*36e5);return a===T&&b!==T};
+ const atSet=T=>{const a=tAt(ss),b=tAt(sset(addDay(d,-1),loc));return a===T&&b!==T};
+ const v=[];
+ if(has(11)||has(26)){const sk=has(11);const nm=mi.adhik?(sk?['पद्मिनी','Padmini']:['परमा','Parama']):(sk?[EK[pm][2],EK[pm][3]]:[EK[pm][0],EK[pm][1]]);v.push(['🙏',nm[0]+' एकादशी',nm[1]+' Ekadashi',1])}
+ if(has(15)){const p=PUR[pm];v.push(['🌕','पूर्णिमा'+(p?' · '+p[0]:''),'Purnima'+(p?' · '+p[1]:''),1])}
+ if(has(30))v.push(['🌑',(pm===6?'सर्वपितृ ':'')+'अमावस्या',(pm===6?'Sarva Pitru ':'')+'Amavasya',1]);
+ if(atSet(13)||atSet(28))v.push(['🔱','प्रदोष व्रत','Pradosh Vrat',0]);
+ if(night(19))v.push(['🐘','संकष्टी चतुर्थी','Sankashti Chaturthi',0]);
+ if(atSet(4)&&!night(19))v.push(['🐘','विनायक चतुर्थी','Vinayaka Chaturthi',0]);
+ if(night(29))v.push(['🔱','मासिक शिवरात्रि','Masik Shivratri',0]);
+ const idx=(t-1)%15;
+ const r={t,tn,shukla,tHi:t===15?'पूर्णिमा':t===30?'अमावस्या':PJ.TITHI_HI[idx],tEn:t===15?'Purnima':t===30?'Amavasya':PJ.TITHI_EN[idx],pm,adhik:mi.adhik,vs,ph,nak:Math.floor(sidMoon(sr)/(360/27)),sr,ss,vrat:v};
+ cache.set(key,r);return r};
+})();
+
+const CITIES=[['Delhi',28.6139,77.209],['Lucknow',26.8467,80.9462],['Mumbai',19.076,72.8777],['Kolkata',22.5726,88.3639],['Chennai',13.0827,80.2707],['Bengaluru',12.9716,77.5946],['Hyderabad',17.385,78.4867],['Ahmedabad',23.0225,72.5714],['Pune',18.5204,73.8567],['Jaipur',26.9124,75.7873],['Kanpur',26.4499,80.3319],['Varanasi',25.3176,82.9739],['Prayagraj',25.4358,81.8463],['Ayodhya',26.7922,82.1998],['Patna',25.5941,85.1376],['Bhopal',23.2599,77.4126],['Indore',22.7196,75.8577],['Dehradun',30.3165,78.0322],['Chandigarh',30.7333,76.7794],['Ujjain',23.1765,75.7885],['Guwahati',26.1445,91.7362],['Bhubaneswar',20.2961,85.8245],['Kochi',9.9312,76.2673],['Nagpur',21.1458,79.0882]];
+const panOn=()=>ST('panchang',true)!==false;
+const ploc=()=>{const l=ST('ploc',null);return Array.isArray(l)&&l.length>=2?[Number(l[0]),Number(l[1])]:[28.6139,77.209]};
+const plocName=()=>ST('plocName','Delhi');
+const pday=d=>PJ.day(d,ploc());
+const vName=v=>ST('panLang','both')==='en'?v[2]:v[1];
+const tmFmt=ms=>{const x=new Date(ms);return fmtTm(pad(x.getHours())+':'+pad(x.getMinutes()))};
+function nextVrat(d,days){for(let i=0;i<=days;i++){const x=addD(d,i),p=pday(x),v=p.vrat.find(v=>v[3]);if(v)return [x,v]}return null}
+function panchCard(d){if(!panOn())return '';const p=pday(d),L=ST('panLang','both');
+ const hi=`${PJ.MON_HI[p.pm]}${p.adhik?' (अधिक)':''} ${p.shukla?'शुक्ल':'कृष्ण'} ${p.tHi}`,en=`${PJ.MON_EN[p.pm]}${p.adhik?' (Adhik)':''} ${p.shukla?'Shukla':'Krishna'} ${p.tEn}`;
+ const nv=nextVrat(addD(d,p.vrat.some(v=>v[3])?1:0),20);
+ return card('Panchang · पंचांग',`<div style="font-family:'Tiro Devanagari Hindi',serif;font-size:24px;line-height:1.3;color:var(--teal)">${L==='en'?esc(en):esc(hi)}</div>${L==='both'?`<div style="color:var(--mute);font-size:14px;margin-bottom:6px">${esc(en)}</div>`:''}
+  ${p.vrat.map(v=>`<span class="hol" style="display:inline-block;margin:4px 4px 0 0;background:rgb(180 83 9/.13);color:#b45309">${v[0]} ${esc(vName(v))}</span>`).join('')}
+  <div class="logrow"><span>${p.ph} ${L==='en'?'Nakshatra':'नक्षत्र'}</span><b>${esc(L==='en'?PJ.NAK_EN[p.nak]:PJ.NAK_HI[p.nak]+(L==='both'?' · '+PJ.NAK_EN[p.nak]:''))}</b></div>
+  <div class="logrow"><span>🌅 ${L==='en'?'Sunrise · Sunset':'सूर्योदय · सूर्यास्त'}</span><b>${esc(tmFmt(p.sr))} · ${esc(tmFmt(p.ss))}</b></div>
+  <div class="logrow"><span>🪔 ${L==='en'?'Vikram Samvat':'विक्रम संवत'}</span><b>${p.vs}</b></div>
+  ${nv?`<div class="logrow click" data-day="${nv[0]}" style="cursor:pointer"><span>${nv[1][0]} ${L==='en'?'Next':'अगला'}: ${esc(vName(nv[1]))}</span><b>${dd(nv[0],d)===0?'today':dd(nv[0],d)===1?'tomorrow':'in '+dd(nv[0],d)+' days'} · ${esc(fmtD(nv[0]))}</b></div>`:''}
+  <small style="color:var(--mute)">For ${esc(plocName())} · <a href="#settings">change city</a> · calculated on your device; your local panchang may differ by a day.</small>`)}
 /* ---------- holidays (India) ---------- */
 const HOL27={'2027-01-14':'Makar Sankranti','2027-01-15':'Pongal · Guru Gobind Singh Jayanti','2027-02-11':'Vasant Panchami','2027-03-06':'Maha Shivratri','2027-03-10':'Id-ul-Fitr','2027-03-22':'Holika Dahan','2027-03-23':'Holi','2027-03-26':'Good Friday','2027-04-07':'Navratri begins · Gudi Padwa · Ugadi','2027-04-15':'Ram Navami','2027-04-19':'Mahavir Jayanti','2027-05-17':'Id-ul-Zuha (Bakrid)','2027-05-20':'Buddha Purnima','2027-06-16':'Muharram','2027-08-15':'Milad-un-Nabi','2027-08-17':'Raksha Bandhan','2027-08-25':'Janmashtami','2027-09-04':'Ganesh Chaturthi','2027-09-12':'Onam','2027-10-09':'Dussehra','2027-10-18':'Karwa Chauth','2027-10-29':'Diwali','2027-10-30':'Govardhan Puja','2027-10-31':'Bhai Dooj','2027-11-04':'Chhath Puja','2027-11-14':'Guru Nanak Jayanti'};
 const HOLFIX={'01-01':'New Year’s Day','01-26':'Republic Day','04-14':'Ambedkar Jayanti','08-15':'Independence Day','09-05':'Teachers’ Day','10-02':'Gandhi Jayanti','11-14':'Children’s Day','12-25':'Christmas'};
@@ -597,6 +690,7 @@ function streak(){const ds=new Set(of_('write').filter(w=>num(w.words)>0).map(w=
 function habitStreak(hid){let n=0,d=today();if(!(dayDoc(d)?.h||{})[hid])d=addD(d,-1);while((dayDoc(d)?.h||{})[hid]){n++;d=addD(d,-1)}return n}
 function dayItems(date){const o=[];
  holidaysOn(date).forEach(h=>o.push(['🎉 '+h,'#c0395a','hol']));
+ if(panOn())pday(date).vrat.filter(v=>v[3]).forEach(v=>o.push([v[0]+' '+vName(v),'#b45309','vrat']));
  of_('event').filter(e=>e.date===date).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).forEach(e=>o.push([(e.time?fmtTm(e.time)+' ':'')+e.title,AREAS[e.area]||'#0f4c5c',e.id]));
  of_('trip').filter(t=>t.start&&t.start<=date&&(t.end||t.start)>=date).forEach(t=>o.push(['✈ '+t.name,AREAS.Travel,t.id]));
  of_('task').filter(x=>occurs(x,date)&&!isDone(x,date)).forEach(x=>o.push([(x.repeat?'↻ ':'')+x.title,AREAS[x.area]||'#6b7a80',x.id]));
@@ -634,7 +728,7 @@ const V={};
 /* ---------- day page ---------- */
 const FACES=['😞','🙁','😐','🙂','😄'];
 function quoteFor(d){const all=QUOTES.concat(of_('quote').map(q=>[q.text,q.author||'']));const doy=dd(d,d.slice(0,4)+'-01-01');const i=((doy+qShift)%all.length+all.length)%all.length;return all[i]}
-const DCARDS=[['top','Top 3 for today'],['hours','Hour by hour'],['todo','To-do'],['also','Also on this day'],['habits','Habits'],['mood','Mood & water'],['tomorrow','For tomorrow'],['coming','Coming up'],['focus','Focus timer'],['tools','Trackers'],['log','Today’s record'],['grat','Grateful for'],['notes','Notes & journal']];
+const DCARDS=[['top','Top 3 for today'],['panchang','Panchang (Hindu calendar)'],['hours','Hour by hour'],['todo','To-do'],['also','Also on this day'],['habits','Habits'],['mood','Mood & water'],['tomorrow','For tomorrow'],['coming','Coming up'],['focus','Focus timer'],['tools','Trackers'],['log','Today’s record'],['grat','Grateful for'],['notes','Notes & journal']];
 const dcOrder=()=>{const o=ST('dayCards',null);return Array.isArray(o)?o.map(k=>k==='milk'?'tools':k):DCARDS.map(x=>x[0])};
 function hourCard(d,blocks,evs){const a=Number(ST('dayStart',6)),b=Number(ST('dayEnd',22));const nowH=d===today()?new Date().getHours():-1;
  const at=h=>[...evs.filter(e=>e.time&&Number(e.time.slice(0,2))===h).map(e=>`<button class="blk" data-edit="${e.id}" style="background:${AREAS[e.area]||'#0f4c5c'}"><span>${esc(e.title)}</span><small>${esc(fmtTm(e.time))}</small></button>`),...blocks.filter(x=>x.start&&Number(x.start.slice(0,2))===h).map(blkBtn)];
@@ -673,6 +767,7 @@ V.day=()=>{
  const C={
   top:()=>card('Top 3 for today',[0,1,2].map(i=>`<div class="row ${topd[i]?'done':''}" style="padding:4px 0"><button class="chk ${topd[i]?'on':''}" data-top="${i}" aria-label="Done">${topd[i]?'✓':''}</button><input class="lined" data-live data-dayf="top" data-i="${i}" value="${esc(top[i]||'')}" placeholder="${['Most important thing','Second','Third'][i]}"></div>`).join(''),'<span class="hand">focus</span>'),
   hours:()=>hourCard(d,blocks,evs),
+  panchang:()=>panchCard(d),
   todo:()=>card('To-do',tasks.map(x=>taskRow(x,d)).join('')+`<div class="newtask"><input class="lined" id="newtask" placeholder="Add a to-do and press Enter" enterkeyhint="done"></div>`),
   also:()=>other.length?card('Also on this day',other.map(([l,c,id])=>`<div class="row ${id==='hol'?'':'click'}" ${id==='hol'?'':`data-edit="${id}"`}><span class="dot" style="background:${c}"></span><span class="t">${esc(l)}</span></div>`).join('')):'',
   habits:()=>card('Habits',habits.length?`<div class="habs">${habits.map(h=>`<button class="${hs[h.id]?'on':''}" data-hb="${h.id}|${d}">${esc(h.emoji||'')} ${esc(h.name)}</button>`).join('')}</div>`:`${empty('Track daily habits like exercise, reading or writing.')}<button class="btn sm" data-go="habits">Set up habits</button>`),
@@ -689,11 +784,11 @@ V.day=()=>{
  return `<div class="dayhead">
   <button class="navbtn" data-day="${addD(d,-1)}" aria-label="Previous day">‹</button>
   <div class="dnum">${D.getDate()}</div>
-  <div class="dmeta"><b>${esc(D.toLocaleDateString('en-IN',{weekday:'long'}))}</b><span>${MONF[D.getMonth()]} ${D.getFullYear()}</span><span class="dline">Day ${doy} · Week ${wkn} · ${ylen-doy===0?'last day of the year':ylen-doy+(ylen-doy===1?' day left':' days left')}</span>${d===t?'<em>today</em>':''}</div>
+  <div class="dmeta"><b>${esc(D.toLocaleDateString('en-IN',{weekday:'long'}))}</b><span>${MONF[D.getMonth()]} ${D.getFullYear()}</span>${panOn()?`<span class="dline" style="font-family:'Tiro Devanagari Hindi',serif;font-size:14px;color:var(--teal)">${(()=>{const p=pday(d);return esc((ST('panLang','both')==='en'?PJ.MON_EN[p.pm]+' '+(p.shukla?'Shukla':'Krishna')+' '+p.tEn:PJ.MON_HI[p.pm]+' '+(p.shukla?'शुक्ल':'कृष्ण')+' '+p.tHi))})()} ${pday(d).ph}</span>`:''}<span class="dline">Day ${doy} · Week ${wkn} · ${ylen-doy===0?'last day of the year':ylen-doy+(ylen-doy===1?' day left':' days left')}</span>${d===t?'<em>today</em>':''}</div>
   <button class="navbtn" data-day="${addD(d,1)}" aria-label="Next day">›</button>
   <div class="dtools"><button class="stk ${dy.sticker?'on':''}" id="stickbtn" aria-label="Sticker for this day">${dy.sticker?esc(dy.sticker):'☆'}</button><button class="ribbon ${dy.bm?'on':''}" id="bmday" aria-label="Bookmark this day">🔖</button>${d!==t?`<button class="btn sm" data-day="${t}">Today</button>`:''}<input type="date" id="dpick" value="${d}" aria-label="Go to date"></div>
  </div>
- ${hol.length?`<div class="dbadges">${hol.map(h=>`<span class="hol">🎉 ${esc(h)}</span>`).join('')}</div>`:''}
+ ${(hol.length||(panOn()&&pday(d).vrat.length))?`<div class="dbadges">${hol.map(h=>`<span class="hol">🎉 ${esc(h)}</span>`).join('')}${panOn()?pday(d).vrat.map(v=>`<span class="hol" style="background:rgb(180 83 9/.13);color:#b45309">${v[0]} ${esc(vName(v))}</span>`).join(''):''}</div>`:''}
  ${chaupai}
  <div class="dcards ${ST('dayCols','auto')==='1'?'one':''}">${dcOrder().map(k=>C[k]?C[k]():'').join('')}</div>
  ${ST('showInk',true)!==false?`<h2 class="sec">Write & sketch <span class="hand" style="font-size:24px;color:var(--mute);font-weight:500">with your pen or finger</span></h2>
@@ -701,12 +796,12 @@ V.day=()=>{
  <div class="quickrow">${has('money')?addB('expense'):''}${has('books')?addB('write','Writing session'):''}${has('counselling')?addB('session','Session'):''}${has('trading')?addB('trade'):''}${has('school')?addB('lesson','Lesson'):''}${addB('countdown')}${addB('bday','Birthday')}<button class="btn sm" id="printday">🖨 Print this day</button></div>`;
 };
 
-function comingUp(d){const out=[];
+function comingUp(d){const out=[];if(panOn()){let n=0;for(let i=1;i<=15&&n<2;i++){const x=addD(d,i),v=pday(x).vrat.find(v=>v[3]);if(v){out.push([x,v[0]+' '+vName(v),'']);n++}}}
  of_('countdown').filter(c=>c.date&&c.date>=d).forEach(c=>out.push([c.date,'⏳ '+c.title,c.id]));
  of_('bday').forEach(b=>{const n=nextBday(b,d);if(n&&dd(n,d)<=30)out.push([n,bdayLabel(b,n),b.id])});
  of_('trip').filter(t=>t.start&&t.start>=d&&dd(t.start,d)<=60).forEach(t=>out.push([t.start,'✈ '+t.name,t.id]));
  out.sort((a,b)=>a[0].localeCompare(b[0]));if(!out.length)return '';
- return card('Coming up',out.slice(0,6).map(([dt,l,id])=>{const n=dd(dt,d);return `<div class="row click" data-edit="${id}"><span class="t">${esc(l)}<small>${esc(fmtD(dt))}</small></span><span class="pill ${n<=3?'red':''}">${n===0?'today':n===1?'tomorrow':n+' days'}</span></div>`}).join(''),addB('countdown','Countdown'))}
+ return card('Coming up',out.slice(0,6).map(([dt,l,id])=>{const n=dd(dt,d);return `<div class="row click" ${id?`data-edit="${id}"`:`data-day="${dt}"`}><span class="t">${esc(l)}<small>${esc(fmtD(dt))}</small></span><span class="pill ${n<=3?'red':''}">${n===0?'today':n===1?'tomorrow':n+' days'}</span></div>`}).join(''),addB('countdown','Countdown'))}
 const ft={mode:'work',len:25,brk:5,left:25*60,running:false,end:0,init:false};
 const fmtT=s=>pad(Math.floor(s/60))+':'+pad(s%60);
 function focusCard(d){if(!ft.init&&!ft.running&&byId('settings')){ft.init=true;const [a,b]=String(ST('focus','25|5')).split('|').map(Number);ft.len=a||25;ft.brk=b||5;ft.left=ft.len*60}const mins=num(dayDoc(d)?.focus);
@@ -819,11 +914,12 @@ function diaryContacts(){const cs=of_('contact').filter(c=>!ctQ||[c.name,c.phone
 let dyear=new Date().getFullYear();
 function diaryDates(){const y=dyear,out={};for(let m=0;m<12;m++)out[m]=[];
  for(let m=1;m<=12;m++){const n=new Date(y,m,0).getDate();for(let i=1;i<=n;i++){const d=y+'-'+pad(m)+'-'+pad(i);holidaysOn(d).forEach(h=>out[m-1].push([d,'🎉 '+h,'']));}}
+ if(panOn())for(let m=1;m<=12;m++){const n=new Date(y,m,0).getDate();for(let i=1;i<=n;i++){const d=y+'-'+pad(m)+'-'+pad(i);pday(d).vrat.forEach(v=>out[m-1].push([d,v[0]+' '+vName(v),'']))}}
  of_('bday').forEach(b=>{if(!b.date)return;const d=y+b.date.slice(4);out[Number(d.slice(5,7))-1].push([d,bdayLabel(b,d),b.id])});
  of_('contact').filter(c=>c.bday).forEach(c=>{const d=y+c.bday.slice(4);out[Number(d.slice(5,7))-1].push([d,'🎂 '+c.name,c.id])});
  of_('countdown').filter(c=>(c.date||'').startsWith(y+'')).forEach(c=>out[Number(c.date.slice(5,7))-1].push([c.date,'⏳ '+c.title,c.id]));
  return `<div class="mhead"><button class="navbtn" data-dyr="${y-1}" aria-label="Previous year">‹</button><h2>Holidays & dates <em>${y}</em></h2><button class="navbtn" data-dyr="${y+1}" aria-label="Next year">›</button>${addB('bday','Birthday')}</div>
- ${y!==2027?`<p style="color:var(--mute);font-size:14px">Festival dates are filled in for 2027. Other years show fixed national days only.</p>`:'<p style="color:var(--mute);font-size:14px">Central Government gazetted and main festival dates for 2027. State holidays may differ.</p>'}
+ ${y!==2027?`<p style="color:var(--mute);font-size:14px">Festival dates are filled in for 2027. Other years show fixed national days only.</p>`:'<p style="color:var(--mute);font-size:14px">Central Government gazetted and main festival dates for 2027. State holidays may differ.</p>'}${panOn()?`<p style="color:var(--mute);font-size:14px;margin-top:-6px">Ekadashi, Purnima, Amavasya, Pradosh and Chaturthi dates are calculated for ${esc(plocName())}. Check your local panchang for exact vrat days.</p>`:''}
  <div class="grid">${MONF.map((mn,i)=>{const L=out[i].sort((a,b)=>a[0].localeCompare(b[0]));return L.length?card(mn,L.map(([d,l,id])=>`<div class="row ${id?'click':''}" ${id?`data-edit="${id}"`:`data-day="${d}"`}><span class="pill">${pd(d).getDate()} ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][pd(d).getDay()]}</span><span class="t">${esc(l)}</span></div>`).join('')):''}).join('')}</div>`}
 function diaryBm(){const ds=of_('day').filter(x=>x.bm).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),ps=of_('page').filter(p=>p.bm);
  return `<div class="tools"><h2>Bookmarks</h2></div><p style="color:var(--mute);margin:-6px 0 14px">Tap the 🔖 ribbon on any day page or notebook page to keep it here.</p>
@@ -1077,7 +1173,7 @@ function newPage(){const id=rid();save({id,k:'page',title:'',paper:'dot',date:to
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],[data-tsel],[data-tool],[data-tm],[data-tq],[data-tonday],[data-tfill],[data-tpay],[data-tcopy],[data-tqadd],#addtool,[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
+ const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],#geoloc,[data-tsel],[data-tool],[data-tm],[data-tq],[data-tonday],[data-tfill],[data-tpay],[data-tcopy],[data-tqadd],#addtool,[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
  const ds=g.dataset;
  if(g.closest('#dlg')&&(ds.day||ds.page||ds.go||ds.list))dlg.close();
  if(g.id==='quick')return chooser();
@@ -1088,6 +1184,7 @@ document.addEventListener('click',e=>{
  if(ds.tb){const [k,a]=ds.tb.split('|');let o=ALLTABS.filter(([x])=>x!=='day').map(x=>x[0]);const tord=ST('tabOrder',[]);o.sort((x,y)=>{const p=tord.indexOf(x),q=tord.indexOf(y);return (p<0?99:p)-(q<0?99:q)});let hid=ST('tabsHidden',[]).slice();const i=o.indexOf(k);
   if(a==='up'&&i>0)[o[i-1],o[i]]=[o[i],o[i-1]];else if(a==='down'&&i<o.length-1)[o[i+1],o[i]]=[o[i],o[i+1]];else if(a==='off'&&!hid.includes(k))hid.push(k);else if(a==='on')hid=hid.filter(x=>x!==k);chSet({tabOrder:o,tabsHidden:hid});return}
  if(g.id==='bk2')return backup();
+ if(g.id==='geoloc'){if(!navigator.geolocation){toast('Location is not available on this device.');return}navigator.geolocation.getCurrentPosition(pos=>{chSet({ploc:[+pos.coords.latitude.toFixed(3),+pos.coords.longitude.toFixed(3)],plocName:'My location'});toast('Location set')},()=>toast('Could not get your location.'),{timeout:10000});return}
  if(g.id==='so2'){auth&&auth.signOut();return}
  if(g.id==='resetset'){if(ds.sure){const s=settings();chSet({style:null,accent:null,fs:null,paperbg:null,theme:null,dayCards:null,tabOrder:null,tabsHidden:null,chLang:null,quotes:null,holidays:null,showInk:null,inkPaper:null,dayCols:null,waterGoal:null,dayStart:null,dayEnd:null,focus:null,weekStart:null,time12:null,dateFmt:null,start:null});toast('Look and layout reset')}else{ds.sure=1;g.textContent='Tap again'}return}
  if(ds.dsub){diarySub=ds.dsub;render();return}
@@ -1176,6 +1273,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='setds')chSet({dayStart:Math.max(0,Math.min(23,Number(t.value)||0))});
  if(t.id==='setde')chSet({dayEnd:Math.max(1,Math.min(23,Number(t.value)||22))});
  if(t.id==='setname')chSet({name:t.value.trim()});
+ if(t.id==='setcity'){const c=CITIES.find(x=>x[0]===t.value);if(c)chSet({ploc:[c[1],c[2]],plocName:c[0]})}
  if(t.id==='rs2')restore(t.files[0]);
  if(t.id==='milkRate'){setSetting({milkRate:Number(t.value)||0});render()}
  if(t.id==='milkDef'){setSetting({milkDefault:Number(t.value)||1});render()}
@@ -1237,6 +1335,8 @@ V.settings=()=>{const s=settings(),sec=Array.isArray(s.sections)?s.sections:SECS
   ${ST('ramayan',true)!==false?srow('Chaupai meaning','',seg('chLang',[['both','Hindi + English'],['hi','Hindi'],['en','English']],'both')):''}
   ${srow('Motivational quote','',tog('quotes',true))}
   ${srow('Holidays & festivals','Shown on day pages and calendars',tog('holidays',true))}
+  ${srow('Hindu calendar (panchang)','Tithi, Ekadashi, Amavasya, Purnima, vrats',tog('panchang',true))}
+  ${panOn()?srow('Panchang language','',seg('panLang',[['both','Both'],['hi','हिंदी'],['en','English']],'both'))+srow('Panchang city','for sunrise and tithi',`<span style="display:flex;gap:6px;flex-wrap:wrap"><select id="setcity" style="min-height:38px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:0 8px;font-size:16px">${CITIES.map(c=>`<option ${c[0]===plocName()?'selected':''}>${c[0]}</option>`).join('')}${CITIES.some(c=>c[0]===plocName())?'':`<option selected>${esc(plocName())}</option>`}</select><button class="btn sm" id="geoloc">📍 My location</button></span>`):''}
   ${srow('Write & sketch area','Handwriting space on each day',tog('showInk',true))}
   ${ST('showInk',true)!==false?srow('Handwriting paper','',seg('inkPaper',[['lined','Lined'],['dot','Dotted'],['grid','Grid'],['blank','Blank']],'lined')):''}
   ${srow('Layout','',seg('dayCols',[['auto','Two columns'],['1','One column']],'auto'))}
