@@ -230,7 +230,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
   <div class="ptop"><div class="brand"><img src="bma-mark.svg" alt="BMA" class="bmamark"><span><span id="brand">Setu</span><small id="brandsub">by BMA</small></span></div><div class="r"><button class="hbtn" id="searchbtn" aria-label="Search">🔍</button><button class="addbtn" id="quick">+ Add</button><button class="hbtn" id="me" aria-label="Settings and account">⚙️</button></div></div>
   <div id="banner"></div>
   <main id="view"></main>
-  <footer class="sitefoot">
+  <footer class="sitefoot" id="sitefoot">
    <div class="sfbrand"><img src="bma-mark.svg" alt="">Setu · a Brain and Mind Academy (BMA) product</div>
    <div class="sflinks">
     <a href="https://www.brainmindacd.com/" target="_blank" rel="noopener"><b>Brain & Mind Academy</b><span>One complete learning hub, one step at a time. Online Maths, Physics & Chemistry courses, timed tests and live 1-to-1 classes, Senior KG to Class 12.</span><em>brainmindacd.com ↗</em></a>
@@ -691,7 +691,7 @@ function streak(){const ds=new Set(of_('write').filter(w=>num(w.words)>0).map(w=
 function habitStreak(hid){let n=0,d=today();if(!(dayDoc(d)?.h||{})[hid])d=addD(d,-1);while((dayDoc(d)?.h||{})[hid]){n++;d=addD(d,-1)}return n}
 function dayItems(date){const o=[];
  holidaysOn(date).forEach(h=>o.push(['🎉 '+h,'#c0395a','hol']));
- if(panOn())pday(date).vrat.filter(v=>v[3]).forEach(v=>o.push([v[0]+' '+vName(v),'#b45309','vrat']));
+ if(panOn()&&ST('panCal',true)!==false)pday(date).vrat.filter(v=>v[3]).forEach(v=>o.push([v[0]+' '+vName(v),'#b45309','vrat']));
  of_('event').filter(e=>e.date===date).sort((a,b)=>(a.time||'').localeCompare(b.time||'')).forEach(e=>o.push([(e.time?fmtTm(e.time)+' ':'')+e.title,AREAS[e.area]||'#0f4c5c',e.id]));
  of_('trip').filter(t=>t.start&&t.start<=date&&(t.end||t.start)>=date).forEach(t=>o.push(['✈ '+t.name,AREAS.Travel,t.id]));
  of_('task').filter(x=>occurs(x,date)&&!isDone(x,date)).forEach(x=>o.push([(x.repeat?'↻ ':'')+x.title,AREAS[x.area]||'#6b7a80',x.id]));
@@ -785,11 +785,11 @@ V.day=()=>{
  return `<div class="dayhead">
   <button class="navbtn" data-day="${addD(d,-1)}" aria-label="Previous day">‹</button>
   <div class="dnum">${D.getDate()}</div>
-  <div class="dmeta"><b>${esc(D.toLocaleDateString('en-IN',{weekday:'long'}))}</b><span>${MONF[D.getMonth()]} ${D.getFullYear()}</span>${panOn()?`<span class="dline" style="font-family:'Tiro Devanagari Hindi',serif;font-size:14px;color:var(--teal)">${(()=>{const p=pday(d);return esc((ST('panLang','both')==='en'?PJ.MON_EN[p.pm]+' '+(p.shukla?'Shukla':'Krishna')+' '+p.tEn:PJ.MON_HI[p.pm]+' '+(p.shukla?'शुक्ल':'कृष्ण')+' '+p.tHi))})()} ${pday(d).ph}</span>`:''}<span class="dline">Day ${doy} · Week ${wkn} · ${ylen-doy===0?'last day of the year':ylen-doy+(ylen-doy===1?' day left':' days left')}</span>${d===t?'<em>today</em>':''}</div>
+  <div class="dmeta"><b>${esc(D.toLocaleDateString('en-IN',{weekday:'long'}))}</b><span>${MONF[D.getMonth()]} ${D.getFullYear()}</span>${panOn()&&ST('panHead',true)!==false?`<span class="dline" style="font-family:'Tiro Devanagari Hindi',serif;font-size:14px;color:var(--teal)">${(()=>{const p=pday(d);return esc((ST('panLang','both')==='en'?PJ.MON_EN[p.pm]+' '+(p.shukla?'Shukla':'Krishna')+' '+p.tEn:PJ.MON_HI[p.pm]+' '+(p.shukla?'शुक्ल':'कृष्ण')+' '+p.tHi))})()} ${pday(d).ph}</span>`:''}<span class="dline">Day ${doy} · Week ${wkn} · ${ylen-doy===0?'last day of the year':ylen-doy+(ylen-doy===1?' day left':' days left')}</span>${d===t?'<em>today</em>':''}</div>
   <button class="navbtn" data-day="${addD(d,1)}" aria-label="Next day">›</button>
   <div class="dtools"><button class="stk ${dy.sticker?'on':''}" id="stickbtn" aria-label="Sticker for this day">${dy.sticker?esc(dy.sticker):'☆'}</button><button class="ribbon ${dy.bm?'on':''}" id="bmday" aria-label="Bookmark this day">🔖</button>${d!==t?`<button class="btn sm" data-day="${t}">Today</button>`:''}<input type="date" id="dpick" value="${d}" aria-label="Go to date"></div>
  </div>
- ${(hol.length||(panOn()&&pday(d).vrat.length))?`<div class="dbadges">${hol.map(h=>`<span class="hol">🎉 ${esc(h)}</span>`).join('')}${panOn()?pday(d).vrat.map(v=>`<span class="hol" style="background:rgb(180 83 9/.13);color:#b45309">${v[0]} ${esc(vName(v))}</span>`).join(''):''}</div>`:''}
+ ${(hol.length||(panOn()&&ST('panHead',true)!==false&&pday(d).vrat.length))?`<div class="dbadges">${hol.map(h=>`<span class="hol">🎉 ${esc(h)}</span>`).join('')}${panOn()&&ST('panHead',true)!==false?pday(d).vrat.map(v=>`<span class="hol" style="background:rgb(180 83 9/.13);color:#b45309">${v[0]} ${esc(vName(v))}</span>`).join(''):''}</div>`:''}
  ${chaupai}
  <div class="dcards ${ST('dayCols','auto')==='1'?'one':''}">${dcOrder().map(k=>C[k]?C[k]():'').join('')}</div>
  ${ST('showInk',true)!==false?`<h2 class="sec">Write & sketch <span class="hand" style="font-size:24px;color:var(--mute);font-weight:500">with your pen or finger</span></h2>
@@ -797,7 +797,7 @@ V.day=()=>{
  <div class="quickrow">${has('money')?addB('expense'):''}${has('books')?addB('write','Writing session'):''}${has('counselling')?addB('session','Session'):''}${has('trading')?addB('trade'):''}${has('school')?addB('lesson','Lesson'):''}${addB('countdown')}${addB('bday','Birthday')}<button class="btn sm" id="printday">🖨 Print this day</button></div>`;
 };
 
-function comingUp(d){const out=[];if(panOn()){let n=0;for(let i=1;i<=15&&n<2;i++){const x=addD(d,i),v=pday(x).vrat.find(v=>v[3]);if(v){out.push([x,v[0]+' '+vName(v),'']);n++}}}
+function comingUp(d){const out=[];if(panOn()&&ST('panCal',true)!==false){let n=0;for(let i=1;i<=15&&n<2;i++){const x=addD(d,i),v=pday(x).vrat.find(v=>v[3]);if(v){out.push([x,v[0]+' '+vName(v),'']);n++}}}
  of_('countdown').filter(c=>c.date&&c.date>=d).forEach(c=>out.push([c.date,'⏳ '+c.title,c.id]));
  of_('bday').forEach(b=>{const n=nextBday(b,d);if(n&&dd(n,d)<=30)out.push([n,bdayLabel(b,n),b.id])});
  of_('trip').filter(t=>t.start&&t.start>=d&&dd(t.start,d)<=60).forEach(t=>out.push([t.start,'✈ '+t.name,t.id]));
@@ -1337,6 +1337,7 @@ V.settings=()=>{const s=settings(),sec=Array.isArray(s.sections)?s.sections:SECS
   ${srow('Motivational quote','',tog('quotes',true))}
   ${srow('Holidays & festivals','Shown on day pages and calendars',tog('holidays',true))}
   ${srow('Hindu calendar (panchang)','Tithi, Ekadashi, Amavasya, Purnima, vrats',tog('panchang',true))}
+  ${panOn()?srow('Tithi & vrat under the date','on each day page header',tog('panHead',true))+srow('Vrats on calendars','Ekadashi, Purnima, Amavasya on Month, Year, Coming up',tog('panCal',true)):''}
   ${panOn()?srow('Panchang language','',seg('panLang',[['both','Both'],['hi','हिंदी'],['en','English']],'both'))+srow('Panchang city','for sunrise and tithi',`<span style="display:flex;gap:6px;flex-wrap:wrap"><select id="setcity" style="min-height:38px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:0 8px;font-size:16px">${CITIES.map(c=>`<option ${c[0]===plocName()?'selected':''}>${c[0]}</option>`).join('')}${CITIES.some(c=>c[0]===plocName())?'':`<option selected>${esc(plocName())}</option>`}</select><button class="btn sm" id="geoloc">📍 My location</button></span>`):''}
   ${srow('Write & sketch area','Handwriting space on each day',tog('showInk',true))}
   ${ST('showInk',true)!==false?srow('Handwriting paper','',seg('inkPaper',[['lined','Lined'],['dot','Dotted'],['grid','Grid'],['blank','Blank']],'lined')):''}
@@ -1355,11 +1356,12 @@ V.settings=()=>{const s=settings(),sec=Array.isArray(s.sections)?s.sections:SECS
  ${card('Account & data',`${srow('Your name','',`<input id="setname" value="${esc(s.name||userName)}" style="min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:0 10px;font-size:16px;max-width:220px">`)}
   ${srow('Signed in as',userEmail||'Demo mode',userEmail?'<button class="btn sm" id="so2">Sign out</button>':'')}
   ${srow('Backup','download everything as a file','<span style="display:flex;gap:6px"><button class="btn sm" id="bk2">Download</button><label class="btn sm" style="display:inline-flex;align-items:center;cursor:pointer">Restore<input type="file" id="rs2" accept=".json,application/json" hidden></label></span>')}
+  ${srow('Website links at the bottom','Brain & Mind Academy and MindHug cards',tog('footer',true))}
   ${srow('Get the app','Android phone or tablet: install the app. iPhone/iPad: Safari → Share → Add to Home Screen.','<a class="btn sm" href="https://github.com/brainmind2047/setu-planner/releases/latest/download/setu.apk" style="display:inline-flex;align-items:center;text-decoration:none">🤖 Android app</a>')}
   ${srow('About','Setu by Brain and Mind Academy (BMA)','<img src="bma-mark.svg" alt="BMA" style="width:40px;height:40px">')}
   ${srow('Reset look & layout','your entries are not touched','<button class="btn sm" id="resetset">Reset</button>')}`)}
  </div>`};
-function applyLook(){const r=document.documentElement,s=byId('settings')||{};window.__setu_settings=s;
+function applyLook(){const r=document.documentElement,s=byId('settings')||{};window.__setu_settings=s;const sf=document.getElementById('sitefoot');if(sf)sf.style.display=s.footer===false?'none':'';
  const set=(k,v)=>{if(v)r.dataset[k]=v;else delete r.dataset[k]};
  set('style',s.style||'clean');set('accent',s.accent&&s.accent!=='teal'?s.accent:'');set('fs',s.fs&&s.fs!=='m'?s.fs:'');set('paperbg',s.paperbg&&s.paperbg!=='dots'?s.paperbg:'');
  set('theme',s.theme==='light'||s.theme==='dark'?s.theme:'')}
