@@ -1,0 +1,60 @@
+name: Build Android app
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+      - name: Configure Bubblewrap
+        run: |
+          mkdir -p ~/.bubblewrap
+          echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$ANDROID_SDK_ROOT\"}" > ~/.bubblewrap/config.json
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Make a signing key for this build
+        working-directory: android
+        run: |
+          PW=$(openssl rand -hex 16)
+          echo "::add-mask::$PW"
+          echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$PW" >> $GITHUB_ENV
+          echo "BUBBLEWRAP_KEY_PASSWORD=$PW" >> $GITHUB_ENV
+          keytool -genkeypair -keystore setu.keystore -alias setu -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PW" -keypass "$PW" -dname "CN=Brain and Mind Academy, O=BMA, C=IN"
+      - name: Generate Android project
+        working-directory: android
+        run: yes | bubblewrap update --skipVersionUpgrade
+      - name: Build APK
+        working-directory: android
+        run: yes | bubblewrap build --skipPwaValidation
+      - name: Collect files
+        working-directory: android
+        run: |
+          ls -la
+          cp app-release-signed.apk ../setu.apk
+          [ -f app-release-bundle.aab ] && cp app-release-bundle.aab ../setu.aab || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: setu-android
+          path: |
+            setu.apk
+            setu.aab
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="android-v1.0.${{ github.run_number }}"
+          gh release create "$TAG" setu.apk --title "Setu Android app ${TAG#android-}" --notes "Install setu.apk on your Android phone or tablet. Setu by Brain and Mind Academy (BMA)." --latest
