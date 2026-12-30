@@ -1,5 +1,5 @@
 {
- "name": "Setu · daily diary & planner",
+ "name": "Setu by BMA · daily diary & planner",
  "short_name": "Setu",
  "start_url": "./#today",
  "scope": "./",
@@ -24,5 +24,6 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "description": "Setu, a daily diary and planner by Brain and Mind Academy (BMA)"
 }

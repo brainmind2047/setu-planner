@@ -10,6 +10,6 @@
 - Optional sections: teaching, tuition fees, trading journal, counselling, book writing, website roadmap, travel, money and milk record
 - Google sign-in; each person's diary is private to their account (Firebase)
 
-Made by Ankit Agrawal · Sopaan Hub.
+A **Brain and Mind Academy (BMA)** product. Made by Ankit Agrawal.
 
 Paintings are public domain (Raja Ravi Varma, Ravi Varma Press, Kangra school and others), loaded from Wikimedia Commons and Wellcome Collection.

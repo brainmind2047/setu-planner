@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Setu · daily diary & planner</title>
-<meta name="description" content="Setu is a free paper-style digital planner with Google login: day pages with handwriting, calendars, habits, lists, goals, money and more.">
+<title>Setu by BMA · daily diary & planner</title>
+<meta name="description" content="Setu by Brain and Mind Academy (BMA) is a free paper-style digital planner with Google login: day pages with handwriting, calendars, habits, lists, goals, money and more.">
 <meta name="theme-color" content="#0f4c5c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -117,6 +117,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media (max-width:700px){.ram{grid-template-columns:1fr}.ram img{height:220px}.ram figure{max-width:340px;margin:6px auto 0}}
 </style>
 <style>
+.bmabar{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1F3B45;border-radius:999px;padding:6px 16px 6px 8px;margin-bottom:18px;font-size:15px;box-shadow:0 4px 14px rgb(0 0 0/.18)}
+.bmabar img{width:34px;height:34px}
+.brand{display:flex;align-items:center;gap:8px}.bmamark{width:34px;height:34px;flex:none;background:#fff;border-radius:9px;padding:2px;box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.brand small{font-family:Nunito,sans-serif}
+.bmafoot{text-align:center;color:var(--mute);font-size:13px;margin-top:28px;display:flex;align-items:center;justify-content:center;gap:8px}.bmafoot img{width:22px;height:22px}
+@media print{.bmafoot{display:flex!important}}
+:root[data-accent=bma]{--teal:#2E7D7A;--accl:#8fd3cf}
 :root[data-accent=saffron]{--teal:#c2410c;--accl:#fdba74}:root[data-accent=blue]{--teal:#1d4ed8;--accl:#93c5fd}:root[data-accent=green]{--teal:#15803d;--accl:#86efac}
 :root[data-accent=maroon]{--teal:#9f1239;--accl:#fda4af}:root[data-accent=purple]{--teal:#6d28d9;--accl:#c4b5fd}:root[data-accent=ink]{--teal:#334155;--accl:#cbd5e1}
 :root[data-fs=s] .book{zoom:.9}:root[data-fs=l] .book{zoom:1.12}:root[data-fs=xl] .book{zoom:1.25}
@@ -193,6 +200,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .dfield input,.dfield textarea{min-height:42px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:8px 10px;font-size:16px;color:var(--ink);font-weight:600}
 </style>
 <div id="login"><div class="lg"><div>
+ <div class="bmabar"><img src="bma-mark.svg" alt="" width="40" height="40"><span><b>BMA</b> · Brain and Mind Academy</span></div>
  <h1>Setu</h1><p class="tag">सेतु · the bridge between your plans and your day.</p>
  <ul><li><b>🏹</b><span>A Ramcharitmanas chaupai with its meaning and a classic painting of Shri Ram or Hanuman every day</span></li>
  <li><b>📖</b><span>A page for every day: top 3, schedule, to-dos, mood, journal and a daily quote</span></li>
@@ -207,12 +215,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </div>
 <div class="mock" aria-hidden="true"><div class="d">30</div><div style="font-family:Fraunces,serif;font-weight:700">Wednesday</div><div class="q">“One page a day is a book a year.”</div>
  <div class="l">✓ finish chapter 3</div><div class="l">✓ class 10 test paper</div><div class="l">call parents · 7 pm</div><div class="l"></div></div></div>
- <div class="lfoot">Your entries are stored in Google Firebase, and the app only opens them for your own Google account.</div></div>
+ <div class="lfoot"><b>Setu</b> is made by <b>Brain and Mind Academy (BMA)</b>.<br>Your entries are stored in Google Firebase, and the app only opens them for your own Google account.</div></div>
 <div class="book">
  <div class="page">
-  <div class="ptop"><div class="brand"><span id="brand">Setu</span><small id="brandsub"></small></div><div class="r"><button class="hbtn" id="searchbtn" aria-label="Search">🔍</button><button class="addbtn" id="quick">+ Add</button><button class="hbtn" id="me" aria-label="Settings and account">⚙️</button></div></div>
+  <div class="ptop"><div class="brand"><img src="bma-mark.svg" alt="BMA" class="bmamark"><span><span id="brand">Setu</span><small id="brandsub">by BMA</small></span></div><div class="r"><button class="hbtn" id="searchbtn" aria-label="Search">🔍</button><button class="addbtn" id="quick">+ Add</button><button class="hbtn" id="me" aria-label="Settings and account">⚙️</button></div></div>
   <div id="banner"></div>
   <main id="view"></main>
+  <div class="bmafoot"><img src="bma-mark.svg" alt="">Setu · a Brain and Mind Academy (BMA) product</div>
  </div>
  <nav class="tabs" id="nav" aria-label="Planner sections"></nav>
 </div>
@@ -1201,7 +1210,7 @@ function render(){
  const v=$('#view');const sy=scrollY;
  document.querySelectorAll('.inkslot .ink').forEach(n=>n.remove());
  v.innerHTML=V[c]();scrollTo(0,sy);mountInks();if(c==='notebook')drawPreviews();
- $('#brand').textContent='Setu';$('#brandsub').textContent=(settings().name||userName)?((settings().name||userName)+"'s diary"):'';if(userPhoto)$('#me').innerHTML=`<img src="${esc(userPhoto)}" alt="" referrerpolicy="no-referrer">`;
+ $('#brand').textContent='Setu';$('#brandsub').textContent='by BMA'+((settings().name||userName)?' · '+(settings().name||userName)+"'s diary":'');if(userPhoto)$('#me').innerHTML=`<img src="${esc(userPhoto)}" alt="" referrerpolicy="no-referrer">`;
  if(innerWidth<900)$('#nav [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
 }
 addEventListener('hashchange',()=>{flushInputs();render();scrollTo(0,0)});
@@ -1209,7 +1218,7 @@ addEventListener('visibilitychange',()=>{if(document.hidden)flushInputs()});
 setTimeout(()=>{applyLook();render()},0);
 
 /* ---------- settings page ---------- */
-const ACCENTS=[['teal','#0f4c5c'],['saffron','#c2410c'],['blue','#1d4ed8'],['green','#15803d'],['maroon','#9f1239'],['purple','#6d28d9'],['ink','#334155']];
+const ACCENTS=[['bma','#2E7D7A'],['teal','#0f4c5c'],['saffron','#c2410c'],['blue','#1d4ed8'],['green','#15803d'],['maroon','#9f1239'],['purple','#6d28d9'],['ink','#334155']];
 const seg=(k,opts,def)=>`<div class="seg">${opts.map(([v,l])=>`<button data-set="${k}|${v}" aria-pressed="${String(ST(k,def))===String(v)}">${esc(l)}</button>`).join('')}</div>`;
 const tog=(k,def)=>`<button class="tog" data-tog="${k}|${def}" aria-pressed="${ST(k,def)!==false}" aria-label="Toggle"></button>`;
 const srow=(l,sub,ctl)=>`<div class="srow"><span>${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</span>${ctl}</div>`;
@@ -1245,6 +1254,7 @@ V.settings=()=>{const s=settings(),sec=Array.isArray(s.sections)?s.sections:SECS
  ${card('Account & data',`${srow('Your name','',`<input id="setname" value="${esc(s.name||userName)}" style="min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:0 10px;font-size:16px;max-width:220px">`)}
   ${srow('Signed in as',userEmail||'Demo mode',userEmail?'<button class="btn sm" id="so2">Sign out</button>':'')}
   ${srow('Backup','download everything as a file','<span style="display:flex;gap:6px"><button class="btn sm" id="bk2">Download</button><label class="btn sm" style="display:inline-flex;align-items:center;cursor:pointer">Restore<input type="file" id="rs2" accept=".json,application/json" hidden></label></span>')}
+  ${srow('About','Setu by Brain and Mind Academy (BMA)','<img src="bma-mark.svg" alt="BMA" style="width:40px;height:40px">')}
   ${srow('Reset look & layout','your entries are not touched','<button class="btn sm" id="resetset">Reset</button>')}`)}
  </div>`};
 function applyLook(){const r=document.documentElement,s=byId('settings')||{};window.__setu_settings=s;
