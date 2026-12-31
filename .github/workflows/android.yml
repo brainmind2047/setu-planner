@@ -28,14 +28,32 @@ jobs:
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           [ -e "$ANDROID_SDK_ROOT/tools" ] || ln -s "$ANDROID_SDK_ROOT/cmdline-tools/latest" "$ANDROID_SDK_ROOT/tools" || sudo ln -s "$ANDROID_SDK_ROOT/cmdline-tools/latest" "$ANDROID_SDK_ROOT/tools"
           ls "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
-      - name: Make a signing key for this build
+      - name: Signing key
         working-directory: android
+        env:
+          KEYPW: ${{ secrets.SETU_KEY_PASSWORD }}
+          KEYB64: ${{ secrets.SETU_KEYSTORE_B64 }}
         run: |
-          PW=$(openssl rand -hex 16)
+          if [ -n "$KEYPW" ] && [ -n "$KEYB64" ]; then
+            echo "Using the permanent Setu upload key"
+            printf '%s' "$KEYB64" | tr -d ' \r\n' | base64 -d > setu.keystore
+            PW="$KEYPW"
+            echo "PERMANENT=1" >> $GITHUB_ENV
+          else
+            echo "::warning::SETU_KEYSTORE_B64 / SETU_KEY_PASSWORD secrets not set - using a temporary key (fine for sharing the APK, not for Google Play)"
+            PW=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore setu.keystore -alias setu -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PW" -keypass "$PW" -dname "CN=Brain and Mind Academy, O=BMA, C=IN"
+            echo "PERMANENT=0" >> $GITHUB_ENV
+          fi
           echo "::add-mask::$PW"
           echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$PW" >> $GITHUB_ENV
           echo "BUBBLEWRAP_KEY_PASSWORD=$PW" >> $GITHUB_ENV
-          keytool -genkeypair -keystore setu.keystore -alias setu -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PW" -keypass "$PW" -dname "CN=Brain and Mind Academy, O=BMA, C=IN"
+      - name: Set version
+        working-directory: android
+        run: |
+          N=${{ github.run_number }}
+          jq ".appVersionCode=$N | .appVersionName=\"1.0.$N\" | .appVersion=\"1.0.$N\"" twa-manifest.json > t.json && mv t.json twa-manifest.json
+          grep -E 'appVersion' twa-manifest.json
       - name: Generate Android project
         working-directory: android
         run: yes | bubblewrap update --skipVersionUpgrade
@@ -47,7 +65,8 @@ jobs:
         run: |
           ls -la
           cp app-release-signed.apk ../setu.apk
-          [ -f app-release-bundle.aab ] && cp app-release-bundle.aab ../setu.aab || true
+          cp app-release-bundle.aab ../setu.aab
+          keytool -list -v -keystore setu.keystore -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" | grep SHA256: || true
       - uses: actions/upload-artifact@v4
         with:
           name: setu-android
@@ -59,4 +78,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="android-v1.0.${{ github.run_number }}"
-          gh release create "$TAG" setu.apk --title "Setu Android app ${TAG#android-}" --notes "Install setu.apk on your Android phone or tablet. Setu by Brain and Mind Academy (BMA)." --latest
+          if [ "$PERMANENT" = "1" ]; then KEYNOTE="Signed with the permanent upload key. setu.aab is the file for Google Play."; else KEYNOTE="Temporary key build: setu.aab is NOT for Google Play."; fi
+          gh release create "$TAG" setu.apk setu.aab --title "Setu Android app ${TAG#android-}" --notes "Install setu.apk on your Android phone or tablet. $KEYNOTE Setu by Brain and Mind Academy (BMA)." --latest

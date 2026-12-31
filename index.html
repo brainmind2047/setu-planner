@@ -234,7 +234,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 </div>
 <div class="mock" aria-hidden="true"><div class="d">30</div><div style="font-family:Fraunces,serif;font-weight:700">Wednesday</div><div class="q">“One page a day is a book a year.”</div>
  <div class="l">✓ finish chapter 3</div><div class="l">✓ class 10 test paper</div><div class="l">call parents · 7 pm</div><div class="l"></div></div></div>
- <div class="lfoot"><b>Setu</b> is made by <b>Brain and Mind Academy (BMA)</b> · <a href="https://www.brainmindacd.com/" target="_blank" rel="noopener" style="color:#ffe3a3">brainmindacd.com</a> · <a href="https://mindhug.space/" target="_blank" rel="noopener" style="color:#ffe3a3">mindhug.space</a><br>Your entries are stored in Google Firebase, and the app only opens them for your own Google account.</div></div>
+ <div class="lfoot"><b>Setu</b> is made by <b>Brain and Mind Academy (BMA)</b> · <a href="https://www.brainmindacd.com/" target="_blank" rel="noopener" style="color:#ffe3a3">brainmindacd.com</a> · <a href="https://mindhug.space/" target="_blank" rel="noopener" style="color:#ffe3a3">mindhug.space</a> · <a href="privacy.html" target="_blank" rel="noopener" style="color:#ffe3a3">Privacy</a><br>Your entries are stored in Google Firebase, and the app only opens them for your own Google account.</div></div>
 <div class="book">
  <div class="page">
   <div class="ptop"><div class="brand"><img src="bma-mark.svg" alt="BMA" class="bmamark"><span><span id="brand">Setu</span><small id="brandsub">by BMA</small></span></div><div class="r"><button class="hbtn" id="searchbtn" aria-label="Search">🔍</button><button class="addbtn" id="quick">+ Add</button><button class="hbtn" id="me" aria-label="Settings and account">⚙️</button></div></div>
@@ -246,7 +246,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
     <a href="https://www.brainmindacd.com/" target="_blank" rel="noopener"><b>Brain & Mind Academy</b><span>One complete learning hub, one step at a time. Online Maths, Physics & Chemistry courses, timed tests and live 1-to-1 classes, Senior KG to Class 12.</span><em>brainmindacd.com ↗</em></a>
     <a href="https://mindhug.space/" target="_blank" rel="noopener"><b>MindHug</b><span>Guidance for every age and stage. Free self-checks with instant plans: focus & exam stress, parenting, career change, life after 55, and Career Compass.</span><em>mindhug.space ↗</em></a>
    </div>
-   <div class="sfcontact"><a href="https://wa.me/919621690900" target="_blank" rel="noopener">WhatsApp +91 96216 90900</a> · <a href="mailto:infosopaanhub@gmail.com">infosopaanhub@gmail.com</a></div>
+   <div class="sfcontact"><a href="https://wa.me/919621690900" target="_blank" rel="noopener">WhatsApp +91 96216 90900</a> · <a href="mailto:infosopaanhub@gmail.com">infosopaanhub@gmail.com</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
   </footer>
  </div>
  <nav class="tabs" id="nav" aria-label="Planner sections"></nav>
@@ -1316,6 +1316,7 @@ document.addEventListener('click',e=>{
  if(g.id==='ytreset'){chSet({yt:null});toast('Using BMA उत्कर्ष 2027');return}
  if(g.id==='geoloc'){if(!navigator.geolocation){toast('Location is not available on this device.');return}navigator.geolocation.getCurrentPosition(pos=>{chSet({ploc:[+pos.coords.latitude.toFixed(3),+pos.coords.longitude.toFixed(3)],plocName:'My location'});toast('Location set')},()=>toast('Could not get your location.'),{timeout:10000});return}
  if(g.id==='so2'){auth&&auth.signOut();return}
+ if(g.id==='delacct'){deleteAccount();return}
  if(g.id==='resetset'){if(ds.sure){const s=settings();chSet({style:null,accent:null,fs:null,paperbg:null,theme:null,dayCards:null,tabOrder:null,tabsHidden:null,chLang:null,quotes:null,holidays:null,showInk:null,inkPaper:null,dayCols:null,waterGoal:null,dayStart:null,dayEnd:null,focus:null,weekStart:null,time12:null,dateFmt:null,start:null});toast('Look and layout reset')}else{ds.sure=1;g.textContent='Tap again'}return}
  if(ds.dsub){diarySub=ds.dsub;render();return}
  if(g.id==='addtool')return toolGallery();
@@ -1503,6 +1504,7 @@ V.settings=()=>{const s=settings(),sec=Array.isArray(s.sections)?s.sections:SECS
   ${srow('Currency','',seg('cur',[['₹','₹'],['$','$'],['€','€'],['£','£'],['AED ','AED']],'₹'))}`)}
  ${card('Account & data',`${srow('Your name','',`<input id="setname" value="${esc(s.name||userName)}" style="min-height:40px;border:1px solid var(--rule);border-radius:10px;background:var(--card);padding:0 10px;font-size:16px;max-width:220px">`)}
   ${srow('Signed in as',userEmail||'Demo mode',userEmail?'<button class="btn sm" id="so2">Sign out</button>':'')}
+  ${userEmail?srow('Delete my account','Permanently erase everything you saved in Setu and remove your sign-in. Download a backup first.','<button class="btn sm" id="delacct" style="color:#b3261e;border-color:#b3261e">Delete…</button>'):''}
   ${srow('Backup','download everything as a file','<span style="display:flex;gap:6px"><button class="btn sm" id="bk2">Download</button><label class="btn sm" style="display:inline-flex;align-items:center;cursor:pointer">Restore<input type="file" id="rs2" accept=".json,application/json" hidden></label></span>')}
   ${srow('Website links at the bottom','Brain & Mind Academy and MindHug cards',tog('footer',true))}
   ${srow('Get the app','Android phone or tablet: install the app. iPhone/iPad: Safari → Share → Add to Home Screen.','<a class="btn sm" href="https://github.com/brainmind2047/setu-planner/releases/latest/download/setu.apk" style="display:inline-flex;align-items:center;text-decoration:none">🤖 Android app</a>')}
@@ -1542,6 +1544,20 @@ function openSettings(welcome){if(dlg.open)dlg.close();const s=settings(),sec=Ar
  <div class="acts">${welcome?'':'<button type="button" class="btn" id="fcancel">Cancel</button>'}<button class="btn pri">${welcome?'Start my diary':'Save'}</button></div>`;
  if(!welcome){$('#fcancel').onclick=()=>dlg.close();$('#bk').onclick=backup;$('#rs').onchange=e=>restore(e.target.files[0]);$('#so').onclick=()=>{dlg.close();auth&&auth.signOut()}}
  dlg.showModal()}
+async function deleteAccount(){
+ if(!col||!auth||!auth.currentUser)return;
+ const w=prompt('This permanently deletes all your Setu diary pages, to-dos, notes, trackers and settings, and removes your Setu sign-in. It cannot be undone.\n\nType DELETE to confirm.');
+ if(w===null)return;if(w.trim().toUpperCase()!=='DELETE'){toast('Not deleted');return}
+ try{ban('Deleting your data…');
+  let snap;do{snap=await col.limit(400).get();if(snap.empty)break;const b=fdb.batch();snap.docs.forEach(d=>b.delete(d.ref));await b.commit()}while(!snap.empty);
+  try{await fdb.collection('users').doc(auth.currentUser.uid).delete()}catch(e){}
+  try{localStorage.clear()}catch(e){}
+  try{indexedDB.deleteDatabase('setu-local')}catch(e){}
+  try{await auth.currentUser.delete()}catch(e){
+   if(e&&e.code==='auth/requires-recent-login'){try{await auth.currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());await auth.currentUser.delete()}catch(e2){await auth.signOut()}}
+   else await auth.signOut()}
+  alert('Your Setu account and all its data have been deleted.');location.reload()
+ }catch(e){ban('');alert('Could not delete right now: '+(e&&e.message||e)+'\nPlease check your internet and try again, or email infosopaanhub@gmail.com.')}}
 function applyTheme(t){if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
 function backup(){const blob=new Blob([JSON.stringify({app:'setu',v:1,exported:new Date().toISOString(),items},null,0)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='setu-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Backup downloaded')}
 async function restore(file){if(!file)return;try{const j=JSON.parse(await file.text());const list=Array.isArray(j)?j:j.items;if(!Array.isArray(list))throw 0;
