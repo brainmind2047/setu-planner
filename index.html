@@ -159,6 +159,15 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
  :root[data-style=clean] .tabs a::before{width:18px;height:5px;border-radius:3px}
  :root[data-style=clean] .tabs a[aria-current]{background:var(--tint)}
 }
+/* ---- theme of the year ---- */
+.yth{background:linear-gradient(135deg,var(--teal),#1F3B45);color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:16px;position:relative;overflow:hidden}
+.yth::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgb(255 255 255/.07)}
+.ytk{font-size:12px;font-weight:900;letter-spacing:.12em;color:#ffe3a3}
+.yth h2{font-family:'Tiro Devanagari Hindi',serif!important;font-size:clamp(34px,6vw,56px);font-weight:400!important;margin:4px 0 2px}
+.ytn{font-weight:800;font-size:18px}.ytt{font-family:'Tiro Devanagari Hindi',serif;font-size:19px;margin:8px 0 2px;opacity:.95}.ytm{margin:0;opacity:.85;font-size:15px}
+.yta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.yta span{background:rgb(255 255 255/.12);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700;line-height:1.2}
+.yta b{color:#ffe3a3;margin-right:4px;font-size:15px}.yta i{display:block;font-style:normal;font-family:'Tiro Devanagari Hindi',serif;font-weight:400;opacity:.85;font-size:12.5px}
 /* ---- combined day page ---- */
 .dline{color:var(--mute);font-size:13px;font-weight:700;margin-top:2px}
 .dbadges{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}
@@ -209,6 +218,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <div id="login"><div class="lg"><div>
  <div class="bmabar"><img src="bma-mark.svg" alt="" width="40" height="40"><span><b>BMA</b> · Brain and Mind Academy</span></div>
  <h1>Setu</h1><p class="tag">सेतु · the bridge between your plans and your day.</p>
+ <div style="display:inline-block;background:rgb(255 227 163/.16);border:1px solid rgb(255 227 163/.35);border-radius:12px;padding:8px 14px;margin:-6px 0 18px"><b style="color:#ffe3a3;letter-spacing:.08em;font-size:12px">PROJECT ELEVATE · उत्कर्ष 2027</b><br><span style="font-size:15px">The Year of Intentional Evolution · Think deeply. Change deliberately. Make growth visible.</span></div>
  <ul><li><b>🪔</b><span>Hindu calendar: tithi, Ekadashi, Amavasya, Purnima, vrats, sunrise and sunset</span></li>
  <li><b>🏹</b><span>A Ramcharitmanas chaupai with its meaning and a classic painting of Shri Ram or Hanuman every day</span></li>
  <li><b>📖</b><span>A page for every day: top 3, schedule, to-dos, mood, journal and a daily quote</span></li>
@@ -729,7 +739,7 @@ const V={};
 /* ---------- day page ---------- */
 const FACES=['😞','🙁','😐','🙂','😄'];
 function quoteFor(d){const all=QUOTES.concat(of_('quote').map(q=>[q.text,q.author||'']));const doy=dd(d,d.slice(0,4)+'-01-01');const i=((doy+qShift)%all.length+all.length)%all.length;return all[i]}
-const DCARDS=[['top','Top 3 for today'],['panchang','Panchang (Hindu calendar)'],['hours','Hour by hour'],['todo','To-do'],['also','Also on this day'],['habits','Habits'],['mood','Mood & water'],['tomorrow','For tomorrow'],['coming','Coming up'],['focus','Focus timer'],['tools','Trackers'],['log','Today’s record'],['grat','Grateful for'],['notes','Notes & journal']];
+const DCARDS=[['top','Top 3 for today'],['pillar','Today’s pillar (theme of the year)'],['panchang','Panchang (Hindu calendar)'],['hours','Hour by hour'],['todo','To-do'],['also','Also on this day'],['habits','Habits'],['mood','Mood & water'],['tomorrow','For tomorrow'],['coming','Coming up'],['focus','Focus timer'],['tools','Trackers'],['log','Today’s record'],['grat','Grateful for'],['notes','Notes & journal']];
 const dcOrder=()=>{const o=ST('dayCards',null);return Array.isArray(o)?o.map(k=>k==='milk'?'tools':k):DCARDS.map(x=>x[0])};
 function hourCard(d,blocks,evs){const a=Number(ST('dayStart',6)),b=Number(ST('dayEnd',22));const nowH=d===today()?new Date().getHours():-1;
  const at=h=>[...evs.filter(e=>e.time&&Number(e.time.slice(0,2))===h).map(e=>`<button class="blk" data-edit="${e.id}" style="background:${AREAS[e.area]||'#0f4c5c'}"><span>${esc(e.title)}</span><small>${esc(fmtTm(e.time))}</small></button>`),...blocks.filter(x=>x.start&&Number(x.start.slice(0,2))===h).map(blkBtn)];
@@ -769,6 +779,7 @@ V.day=()=>{
   top:()=>card('Top 3 for today',[0,1,2].map(i=>`<div class="row ${topd[i]?'done':''}" style="padding:4px 0"><button class="chk ${topd[i]?'on':''}" data-top="${i}" aria-label="Done">${topd[i]?'✓':''}</button><input class="lined" data-live data-dayf="top" data-i="${i}" value="${esc(top[i]||'')}" placeholder="${['Most important thing','Second','Third'][i]}"></div>`).join(''),'<span class="hand">focus</span>'),
   hours:()=>hourCard(d,blocks,evs),
   panchang:()=>panchCard(d),
+  pillar:()=>pillarCard(d),
   todo:()=>card('To-do',tasks.map(x=>taskRow(x,d)).join('')+`<div class="newtask"><input class="lined" id="newtask" placeholder="Add a to-do and press Enter" enterkeyhint="done"></div>`),
   also:()=>other.length?card('Also on this day',other.map(([l,c,id])=>`<div class="row ${id==='hol'?'':'click'}" ${id==='hol'?'':`data-edit="${id}"`}><span class="dot" style="background:${c}"></span><span class="t">${esc(l)}</span></div>`).join('')):'',
   habits:()=>card('Habits',habits.length?`<div class="habs">${habits.map(h=>`<button class="${hs[h.id]?'on':''}" data-hb="${h.id}|${d}">${esc(h.emoji||'')} ${esc(h.name)}</button>`).join('')}</div>`:`${empty('Track daily habits like exercise, reading or writing.')}<button class="btn sm" data-go="habits">Set up habits</button>`),
@@ -851,7 +862,7 @@ V.month=()=>{const [y,m]=mCur.split('-').map(Number),first=new Date(y,m-1,1),sta
 /* ---------- year ---------- */
 V.year=()=>{const y=yCur,t=today(),s=settings();const q=quoteFor(t);
  const daysWith=of_('day').filter(x=>x.date&&x.date.startsWith(y+'')&&dayFilled(x.date)).length;
- return `<section class="cover"><small>${esc(s.name||userName||'My')}${(s.name||userName)?"'s":''} Setu</small><h2>${y}</h2><p>“${esc(q[0])}”</p></section>
+ return `${ytOn()&&Number(YT().year)===y?themeHero(false):''}<section class="cover" ${ytOn()&&Number(YT().year)===y?'style="display:none"':''}><small>${esc(s.name||userName||'My')}${(s.name||userName)?"'s":''} Setu</small><h2>${y}</h2><p>“${esc(q[0])}”</p></section>
  <div class="mhead"><button class="navbtn" data-yr="${y-1}" aria-label="Previous year">‹</button><h2>Year at a glance</h2><button class="navbtn" data-yr="${y+1}" aria-label="Next year">›</button></div>
  <div class="kpis">${kpi(daysWith,'Days journaled')}${kpi(of_('task').filter(x=>x.done&&(x.doneOn||'').startsWith(y+'')).length,'Tasks done')}${kpi(of_('write').filter(w=>(w.date||'').startsWith(y+'')).reduce((a,w)=>a+num(w.words),0).toLocaleString('en-IN'),'Words written')}${kpi(of_('trip').filter(x=>(x.start||'').startsWith(y+'')).length,'Trips')}</div>
  <div class="ygrid">${MONF.map((mn,mi)=>{const first=new Date(y,mi,1),off=(first.getDay()-WS()+7)%7,n=new Date(y,mi+1,0).getDate();
@@ -898,6 +909,36 @@ V.page=()=>{const p=byId(pageId);if(!p)return `<p>${empty('This page was deleted
  <div class="inkslot" data-ref="page:${p.id}" data-h="1300" data-paper="${esc(p.paper||'dot')}"></div>`;
 };
 function drawPreviews(){document.querySelectorAll('canvas[data-prev]').forEach(c=>{const d=byId('ink-'+c.dataset.prev);const x=c.getContext('2d');x.clearRect(0,0,300,400);if(!d)return;x.save();x.scale(.3,.3);(d.strokes||[]).forEach(s=>drawS(x,parseS(s)));x.restore()})}
+
+/* ---------- theme of the year (default: BMA उत्कर्ष 2027 · Project Elevate) ---------- */
+const YT0={year:2027,kicker:'PROJECT ELEVATE 2027',title:'उत्कर्ष 2027',name:'The Year of Intentional Evolution',tag:'एक नई सोच। एक नया संकल्प। एक नया उत्कर्ष।',motto:'Think deeply. Change deliberately. Make growth visible.',
+ acro:'E – Evolve | विकसित होना\nL – Learn | सीखना\nE – Experiment | प्रयोग करना\nV – Visualise | कल्पना को स्पष्ट रूप देना\nA – Act | क्रियान्वित करना\nT – Transform | रूपांतरण करना\nE – Excel | उत्कृष्टता प्राप्त करना',
+ pillars:'Mindset: Challenge assumptions.\nHabits: Build consistency.\nAction: Turn plans into practice.\nVisibility: Document thinking and progress.\nTransformation: Measure meaningful change.\nReflection: Learn, adapt and improve.'};
+const PROMPTS=['Which assumption will I question today?','Which habit will I protect today, no matter what?','What one plan will I turn into practice today?','What will I write down, record or share today?','What has changed that I can measure?','What did I learn today, and what will I adjust?'];
+const PICON=['🧠','🔁','✅','✍️','📈','🪞'];
+const ytOn=()=>ST('ytOn',true)!==false;
+const YT=()=>({...YT0,...(ST('yt',null)||{})});
+const ytPillars=()=>String(YT().pillars||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(':');return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:[l,'']}).slice(0,8);
+const ytAcro=()=>String(YT().acro||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\S+)\s*[–-]\s*([^|]+)\|?\s*(.*)$/);return m?[m[1],m[2].trim(),m[3].trim()]:[l[0],l,'']});
+function pillarOf(d){const P=ytPillars();if(!P.length)return null;const doy=dd(d,d.slice(0,4)+'-01-01');const i=doy%P.length;return [i,P[i]]}
+function pillarCard(d){if(!ytOn())return '';const pp=pillarOf(d);if(!pp)return '';const [i,[nm,line]]=pp,dy=dayDoc(d)||{},y=YT();
+ return card(`${PICON[i]||'⭐'} Today’s pillar: ${nm}`,`<div style="color:var(--mute);font-size:14px;margin:-4px 0 6px">${esc(line)} · <span style="color:var(--teal);font-weight:700">${esc(y.title)}</span></div><div style="font-weight:700;margin-bottom:4px">${esc(PROMPTS[i]||'What will I do for this pillar today?')}</div><textarea class="note" data-live data-dayf="pnote" rows="2" placeholder="Write your answer…">${esc(dy.pnote||'')}</textarea>`)}
+function pillarStats(){const y=Number(YT().year)||new Date().getFullYear(),a=y+'-01-01',e=y+'-12-31',t=today(),end=t<e?t:e;if(t<a)return {before:dd(a,t),y};
+ const ds=[];for(let d=a;d<=end;d=addD(d,1))ds.push(d);const n=ds.length,DY=ds.map(d=>dayDoc(d)||{});const hb=of_('habit');
+ const mind=DY.filter(x=>x.note||x.grat||x.pnote).length/n;
+ let ht=0;DY.forEach(x=>hb.forEach(h=>{if((x.h||{})[h.id])ht++}));const habit=hb.length?ht/(hb.length*n):null;
+ let tf=0,tt=0;DY.forEach(x=>(x.top||[]).forEach((v,i)=>{if(v){tf++;if((x.topd||[])[i])tt++}}));const act=tf?tt/tf:null;
+ const vis=ds.filter((d,i)=>DY[i].note||DY[i].grat||DY[i].pnote||hasInk('day:'+d)||(DY[i].top||[]).some(Boolean)).length/n;
+ const gl=of_('goal').filter(g=>num(g.target));const tr=gl.length?gl.reduce((s,g)=>s+Math.min(1,num(g.current)/num(g.target)),0)/gl.length:null;
+ const weeks=Math.max(1,Math.ceil(n/7));const rv=of_('review').filter(r=>r.id.startsWith('rev-w-'+y)||r.id.startsWith('rev-w-'+(y-1)+'-12')&&r.id>='rev-w-'+(y-1)+'-12-26').filter(r=>r.well||r.improve||r.learned||r.next||num(r.rating)).length;const ref=Math.min(1,rv/weeks);
+ const tasks=of_('task').reduce((s,x)=>s+(x.repeat?Object.keys(x.doneDates||{}).filter(d=>d>=a&&d<=end).length:(x.done&&x.doneOn>=a&&x.doneOn<=end?1:0)),0);
+ return {y,n,vals:[mind,habit,act,vis,tr,ref],sub:[DY.filter(x=>x.note||x.grat||x.pnote).length+' days of journaling',hb.length?ht+' habit ticks':'add habits to track',tt+' of '+tf+' top-3 done · '+tasks+' tasks',Math.round(vis*n)+' days documented',gl.length?gl.length+' goals':'add goals to track',rv+' of '+weeks+' weekly reviews'],go:['today','habits','today','notebook','goals','week']}}
+function themeHero(full){if(!ytOn())return '';const y=YT(),P=ytPillars(),A=ytAcro(),st=full?pillarStats():null;
+ return `<section class="yth"><div class="ytk">${esc(y.kicker)}</div><h2>${esc(y.title)}</h2><div class="ytn">${esc(y.name)}</div><p class="ytt">${esc(y.tag)}</p><p class="ytm">${esc(y.motto)}</p>
+ ${A.length?`<div class="yta">${A.map(([l,en,hi])=>`<span title="${esc(hi)}"><b>${esc(l)}</b>${esc(en)}${hi?`<i>${esc(hi)}</i>`:''}</span>`).join('')}</div>`:''}
+ ${full?(st.before!==undefined?`<p class="ytm" style="margin-top:12px">Begins in ${st.before} day${st.before===1?'':'s'}. Your pillar scores will fill in from 1 January.</p>`:''):''}</section>
+ ${full&&st.vals?`<div class="grid" style="margin-bottom:16px">${P.map(([nm,line],i)=>{const v=st.vals[i];return `<section class="card click" data-go="${st.go[i]||'today'}" style="cursor:pointer"><h3>${PICON[i]||'⭐'} ${String(i+1).padStart(2,'0')}. ${esc(nm)}<span class="pill">${v==null?'—':Math.round(v*100)+'%'}</span></h3><div style="color:var(--mute);font-size:14px;margin-bottom:8px">${esc(line)}</div>${bar(v||0)}<small style="color:var(--mute)">${esc(st.sub[i]||'')}</small></section>`}).join('')}</div>`:''}
+ ${full&&!st.vals?`<div class="grid" style="margin-bottom:16px">${P.map(([nm,line],i)=>card(`${PICON[i]||'⭐'} ${String(i+1).padStart(2,'0')}. ${nm}`,`<div style="color:var(--mute);font-size:14px">${esc(line)}</div>`)).join('')}</div>`:''}`}
 
 /* ---------- diary (physical diary pages) ---------- */
 let diarySub='about';
@@ -972,7 +1013,7 @@ function toolGallery(){if(dlg.open)dlg.close();frm.onsubmit=e=>e.preventDefault(
 
 /* ---------- goals ---------- */
 V.goals=()=>{const g=of_('goal');
- return `<div class="tools"><h2>Goals</h2>${addB('goal')}</div>
+ return `${themeHero(true)}<div class="tools"><h2>Goals</h2>${addB('goal')}</div>
  <div class="grid">${g.map(x=>{const p=num(x.target)?num(x.current)/num(x.target):0;
   return `<section class="card"><h3>${esc(x.title)} <span class="pill">${Math.round(Math.min(1,p)*100)}%</span></h3>
    <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">${dot(x.area)}<small style="color:var(--mute)">${esc(x.area||'')}${x.deadline?' · by '+fmtD(x.deadline):''}</small></div>
@@ -1174,7 +1215,7 @@ function newPage(){const id=rid();save({id,k:'page',title:'',paper:'dot',date:to
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],#geoloc,[data-tsel],[data-tool],[data-tm],[data-tq],[data-tonday],[data-tfill],[data-tpay],[data-tcopy],[data-tqadd],#addtool,[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
+ const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],#ytsave,#ytreset,#geoloc,[data-tsel],[data-tool],[data-tm],[data-tq],[data-tonday],[data-tfill],[data-tpay],[data-tcopy],[data-tqadd],#addtool,[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
  const ds=g.dataset;
  if(g.closest('#dlg')&&(ds.day||ds.page||ds.go||ds.list))dlg.close();
  if(g.id==='quick')return chooser();
@@ -1185,6 +1226,8 @@ document.addEventListener('click',e=>{
  if(ds.tb){const [k,a]=ds.tb.split('|');let o=ALLTABS.filter(([x])=>x!=='day').map(x=>x[0]);const tord=ST('tabOrder',[]);o.sort((x,y)=>{const p=tord.indexOf(x),q=tord.indexOf(y);return (p<0?99:p)-(q<0?99:q)});let hid=ST('tabsHidden',[]).slice();const i=o.indexOf(k);
   if(a==='up'&&i>0)[o[i-1],o[i]]=[o[i],o[i-1]];else if(a==='down'&&i<o.length-1)[o[i+1],o[i]]=[o[i],o[i+1]];else if(a==='off'&&!hid.includes(k))hid.push(k);else if(a==='on')hid=hid.filter(x=>x!==k);chSet({tabOrder:o,tabsHidden:hid});return}
  if(g.id==='bk2')return backup();
+ if(g.id==='ytsave'){const o={};document.querySelectorAll('[data-yt]').forEach(e=>{o[e.dataset.yt]=e.value});o.year=Number(o.year)||2027;chSet({yt:o});toast('Theme saved');return}
+ if(g.id==='ytreset'){chSet({yt:null});toast('Using BMA उत्कर्ष 2027');return}
  if(g.id==='geoloc'){if(!navigator.geolocation){toast('Location is not available on this device.');return}navigator.geolocation.getCurrentPosition(pos=>{chSet({ploc:[+pos.coords.latitude.toFixed(3),+pos.coords.longitude.toFixed(3)],plocName:'My location'});toast('Location set')},()=>toast('Could not get your location.'),{timeout:10000});return}
  if(g.id==='so2'){auth&&auth.signOut();return}
  if(g.id==='resetset'){if(ds.sure){const s=settings();chSet({style:null,accent:null,fs:null,paperbg:null,theme:null,dayCards:null,tabOrder:null,tabsHidden:null,chLang:null,quotes:null,holidays:null,showInk:null,inkPaper:null,dayCols:null,waterGoal:null,dayStart:null,dayEnd:null,focus:null,weekStart:null,time12:null,dateFmt:null,start:null});toast('Look and layout reset')}else{ds.sure=1;g.textContent='Tap again'}return}
@@ -1345,6 +1388,11 @@ V.settings=()=>{const s=settings(),sec=Array.isArray(s.sections)?s.sections:SECS
   ${srow('Water goal','glasses per day',`<div class="numin"><input type="number" min="1" max="16" id="setwg" value="${esc(ST('waterGoal',8))}"></div>`)}
   ${srow('Hour by hour','first and last hour shown',`<div class="numin"><input type="number" min="0" max="23" id="setds" value="${esc(ST('dayStart',6))}"> to <input type="number" min="1" max="23" id="setde" value="${esc(ST('dayEnd',22))}"></div>`)}
   ${srow('Focus timer default','',seg('focus',[['25|5','25/5'],['45|15','45/15'],['50|10','50/10'],['90|15','90/15']],'25|5'))}`)}
+ ${card('Theme of the year',`${srow('Show theme of the year','on Goals, Year cover and a daily pillar prompt',tog('ytOn',true))}
+  ${ytOn()?`<div style="display:grid;gap:8px;margin-top:6px">${[['year','Year'],['kicker','Small heading'],['title','Title'],['name','Name of the year'],['tag','Hindi line'],['motto','Motto']].map(([k,l])=>`<label class="dfield">${l}<input data-yt="${k}" value="${esc(YT()[k]||'')}"></label>`).join('')}
+   <label class="dfield">Pillars (one per line, “Name: line”)<textarea data-yt="pillars" rows="6">${esc(YT().pillars)}</textarea></label>
+   <label class="dfield">Acronym (one per line, “E – Evolve | विकसित होना”)<textarea data-yt="acro" rows="7">${esc(YT().acro)}</textarea></label>
+   <div class="quickrow" style="margin:0"><button class="btn sm" id="ytsave">Save theme</button><button class="btn sm" id="ytreset">Use BMA उत्कर्ष 2027</button></div></div>`:''}`)}
  ${card('Day page sections',`<p style="margin:0 0 6px;color:var(--mute);font-size:14px">Turn sections on or off and use the arrows to change the order.</p><div class="ordl">${ord.map((k,i)=>{const l=(DCARDS.find(x=>x[0]===k)||[k,k])[1];return `<div class="row"><span class="t">${esc(l)}</span><button class="mv" data-dc="${k}|up" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="mv" data-dc="${k}|down" aria-label="Move down" ${i===ord.length-1?'disabled':''}>↓</button><button class="tog" data-dc="${k}|off" aria-pressed="true" aria-label="Hide ${esc(l)}"></button></div>`}).join('')}${hidC.map(([k,l])=>`<div class="row off"><span class="t">${esc(l)}</span><button class="tog" data-dc="${k}|on" aria-pressed="false" aria-label="Show ${esc(l)}"></button></div>`).join('')}</div><div class="quickrow"><button class="btn sm" data-dc="_|reset">Reset to default</button></div>`)}
  ${card('Calendar & time',`${srow('Week starts on','',seg('weekStart',[['1','Monday'],['0','Sunday']],'1'))}
   ${srow('Time format','',seg('time12',[['false','24-hour'],['true','12-hour']],'false'))}
@@ -1373,7 +1421,7 @@ function openSearch(){if(dlg.open)dlg.close();frm.onsubmit=e=>e.preventDefault()
  frm.innerHTML=`<h2>Search</h2><input id="sq" type="search" placeholder="Search tasks, notes, journal, trades, lists…" autocomplete="off" style="min-height:48px;border:1px solid var(--rule);border-radius:12px;padding:0 12px;font-size:17px;background:var(--card)"><div class="sres" id="sres"></div><div class="acts"><button type="button" class="btn" id="fcancel">Close</button></div>`;
  $('#fcancel').onclick=()=>dlg.close();dlg.showModal();const q=$('#sq');q.focus();
  q.oninput=()=>{const v=q.value.trim().toLowerCase();if(v.length<2){$('#sres').innerHTML='';return}
-  const FL=['title','name','text','item','topic','note','notes','grat','tmr','phone','email','what','symbol','plan','code','concern','cls','subject','well','improve','learned','next','place','course'];
+  const FL=['title','name','text','item','topic','note','notes','grat','tmr','pnote','phone','email','what','symbol','plan','code','concern','cls','subject','well','improve','learned','next','place','course'];
   const res=[];for(const x of items){if(!KN[x.k])continue;const hay=FL.map(f=>x[f]).concat(x.top||[]).filter(Boolean).join(' · ');if(!hay.toLowerCase().includes(v))continue;
    const i=hay.toLowerCase().indexOf(v),snip=hay.slice(Math.max(0,i-30),i+70);
    const act=x.k==='day'?`data-day="${x.date}"`:x.k==='page'?`data-page="${x.id}"`:x.k==='li'?`data-list="${x.list}"`:x.k==='list'?`data-list="${x.id}"`:x.k==='review'?`data-go="${x.id.startsWith('rev-w')?'week':'month'}"`:`data-edit="${x.id}"`;
