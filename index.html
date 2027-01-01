@@ -119,7 +119,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 .bmabar{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1F3B45;border-radius:999px;padding:6px 16px 6px 8px;margin-bottom:18px;font-size:15px;box-shadow:0 4px 14px rgb(0 0 0/.18)}
 .bmabar img{width:34px;height:34px}
-.brand{display:flex;align-items:center;gap:8px}.bmamark{width:34px;height:34px;flex:none;background:#fff;border-radius:9px;padding:2px;box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.setb{width:auto!important;border-radius:999px!important;padding:0 12px;gap:6px;display:inline-flex;align-items:center}.setb .setl{font-size:14px;font-weight:800}@media (max-width:420px){.hbtn.av{display:none!important}}@media (max-width:599px){.setb .setl{display:none}.setb{padding:0;width:44px!important}}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.brand:active{opacity:.7}.bmamark{width:34px;height:34px;flex:none;background:#fff;border-radius:9px;padding:2px;box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .brand small{font-family:Nunito,sans-serif}
 .sitefoot{margin-top:34px;padding-top:18px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
 .sfbrand{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;margin-bottom:12px}.sfbrand img{width:24px;height:24px}
@@ -237,7 +238,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
  <div class="lfoot"><b>Setu</b> is made by <b>Brain and Mind Academy (BMA)</b> · <a href="https://www.brainmindacd.com/" target="_blank" rel="noopener" style="color:#ffe3a3">brainmindacd.com</a> · <a href="https://mindhug.space/" target="_blank" rel="noopener" style="color:#ffe3a3">mindhug.space</a> · <a href="privacy.html" target="_blank" rel="noopener" style="color:#ffe3a3">Privacy</a><br>Your entries are stored in Google Firebase, and the app only opens them for your own Google account.</div></div>
 <div class="book">
  <div class="page">
-  <div class="ptop"><div class="brand"><img src="bma-mark.svg" alt="BMA" class="bmamark"><span><span id="brand">Setu</span><small id="brandsub">by BMA</small></span></div><div class="r"><button class="hbtn" id="searchbtn" aria-label="Search">🔍</button><button class="addbtn" id="quick">+ Add</button><button class="hbtn" id="me" aria-label="Settings and account">⚙️</button></div></div>
+  <div class="ptop"><a class="brand" href="#today" id="homelogo" title="Go to home page" aria-label="Setu home"><img src="bma-mark.svg" alt="BMA" class="bmamark"><span><span id="brand">Setu</span><small id="brandsub">by BMA</small></span></a><div class="r"><button class="hbtn" id="searchbtn" aria-label="Search">🔍</button><button class="addbtn" id="quick">+ Add</button><button class="hbtn setb" id="setbtn" aria-label="Settings" title="Settings">⚙️<span class="setl">Settings</span></button><button class="hbtn av" id="me" aria-label="Your account" title="Your account" style="display:none"></button></div></div>
   <div id="banner"></div>
   <main id="view"></main>
   <footer class="sitefoot" id="sitefoot">
@@ -702,6 +703,10 @@ function listen(field,btn,done,cont){if(!SRc){toast('Voice typing is not support
  rec.onresult=e=>{const txt=(cont&&!done?[...e.results].slice(e.resultIndex).filter(r=>r.isFinal).map(r=>r[0].transcript).join(' '):e.results[0][0].transcript).trim();if(!txt)return;if(done){done(txt);return}if(!field)return;const v=field.value;field.value=(v&&!/\s$/.test(v)?v+' ':v)+txt;field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()};
  rec.onerror=e=>{toast(e.error==='not-allowed'?'Allow microphone access to use voice typing.':'Could not hear clearly. Try again.')};
  rec.onend=()=>{on(false);rec=null};try{rec.start()}catch(e){on(false);rec=null}}
+document.addEventListener('click',e=>{const h=e.target.closest('#homelogo');if(!h)return;e.preventDefault();flushInputs&&flushInputs();
+ const sp=ST('start','day');const tgt=(sp!=='day'&&ALLTABS.some(t=>t[0]===sp))?sp:'today';
+ if(tgt==='today'){curDate=today()}
+ if(location.hash.replace('#','')===tgt)render();else location.hash=tgt;scrollTo({top:0,behavior:'smooth'})});
 /* type · pen · speak on every writing box */
 const penOpen=new Set();
 const vLabel=()=>ST('voiceLang','hi-IN')==='en-IN'?'English':'हिंदी';
@@ -1326,7 +1331,7 @@ function newPage(){const id=rid();save({id,k:'page',title:'',paper:'dot',date:to
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],#micfab,[data-mic],#rdone,#rsnooze,#tonetest,#notifperm,#ytsave,#ytreset,#geoloc,[data-tsel],[data-tool],[data-tm],[data-tq],[data-tonday],[data-tfill],[data-tpay],[data-tcopy],[data-tqadd],#addtool,[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
+ const g=e.target.closest('[data-add],[data-edit],[data-done],[data-fee],[data-close],[data-inc],[data-q],[data-trip],[data-go],[data-day],[data-mon],[data-yr],[data-wk],[data-hm],[data-mm],[data-hb],[data-mood],[data-water],[data-milk],[data-milkd],[data-top],[data-qs],[data-wsub],[data-msub],[data-page],[data-set],[data-tog],#micfab,[data-mic],#rdone,#rsnooze,#tonetest,#notifperm,#ytsave,#ytreset,#geoloc,[data-tsel],[data-tool],[data-tm],[data-tq],[data-tonday],[data-tfill],[data-tpay],[data-tcopy],[data-tqadd],#addtool,[data-dc],[data-tb],[data-dsub],[data-dyr],[data-addat],#bk2,#so2,#resetset,#stickbtn,#bmday,#bmpage,[data-list],[data-rate],[data-flen],[data-sec-all],#fstart,#freset,#printday,#seedlists,#cleardone,#searchbtn,#me,#setbtn,#seedweek,#seedweb,#seedpack,#seedhab,#quick,#newpage,#delpage,#milkfill,#milkpaid');if(!g||g.closest('.ink'))return;
  const ds=g.dataset;
  if(g.closest('#dlg')&&(ds.day||ds.page||ds.go||ds.list))dlg.close();
  if(g.id==='quick')return chooser();
@@ -1369,7 +1374,7 @@ document.addEventListener('click',e=>{
  if(g.id==='bmday'){patchDay(curDate,{bm:!(dayDoc(curDate)||{}).bm});return}
  if(g.id==='bmpage'){const p=byId(pageId);if(p)save({...p,bm:!p.bm});return}
  if(g.id==='searchbtn')return openSearch();
- if(g.id==='me'){location.hash='settings';return}
+ if(g.id==='me'||g.id==='setbtn'){location.hash='settings';return}
  if(g.id==='printday')return print();
  if(g.id==='fstart'){if(ft.running){ft.running=false}else{ft.running=true;ft.end=Date.now()+ft.left*1000}render();return}
  if(g.id==='freset'){ft.running=false;ft.mode='work';ft.left=ft.len*60;render();return}
@@ -1473,7 +1478,7 @@ function render(){
  const v=$('#view');const sy=scrollY;
  document.querySelectorAll('.inkslot .ink').forEach(n=>n.remove());
  v.innerHTML=V[c]();scrollTo(0,sy);mountInks();enhanceEntries();loadPotd();if(c==='notebook')drawPreviews();
- $('#brand').textContent='Setu';$('#brandsub').textContent='by BMA'+((settings().name||userName)?' · '+(settings().name||userName)+"'s diary":'');if(userPhoto)$('#me').innerHTML=`<img src="${esc(userPhoto)}" alt="" referrerpolicy="no-referrer">`;
+ $('#brand').textContent='Setu';$('#brandsub').textContent='by BMA'+((settings().name||userName)?' · '+(settings().name||userName)+"'s diary":'');if(userPhoto){$('#me').innerHTML=`<img src="${esc(userPhoto)}" alt="" referrerpolicy="no-referrer">`;$('#me').style.display=''}
  if(innerWidth<900)$('#nav [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
 }
 addEventListener('hashchange',()=>{flushInputs();render();scrollTo(0,0)});
@@ -1620,7 +1625,7 @@ if(!window.firebase||CFG.apiKey.startsWith('__')){
  if(!localStorage.getItem('setu-seen'))login.classList.add('on');
  auth.onAuthStateChanged(u=>{
   if(unsub){unsub();unsub=null}
-  if(!u){col=null;items=[];Object.keys(inks).forEach(k=>delete inks[k]);userName=userPhoto=userEmail='';$('#me').textContent='⚙️';login.classList.add('on');return}
+  if(!u){col=null;items=[];Object.keys(inks).forEach(k=>delete inks[k]);userName=userPhoto=userEmail='';$('#me').innerHTML='';$('#me').style.display='none';login.classList.add('on');return}
   try{localStorage.setItem('setu-seen','1')}catch(e){}
   login.classList.remove('on');userName=(u.displayName||'').split(' ')[0];userPhoto=u.photoURL||'';userEmail=u.email||'';
   col=fdb.collection('users').doc(u.uid).collection('items');ban('Opening your diary…');let asked=false;
