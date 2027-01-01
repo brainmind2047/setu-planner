@@ -420,6 +420,14 @@ label.fw{position:relative}.micb{position:absolute;right:6px;bottom:6px;width:34
 label.fw input,label.fw textarea{padding-right:46px}
 .micb2{width:40px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--card);font-size:18px;flex:none;padding:0}
 @media print{#micfab{display:none!important}}
+.wbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:2px 0 6px}
+.wbar button{border:1px solid var(--rule);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer}
+.wbar button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.wbar button.listening{background:#c0392b!important;border-color:#c0392b;color:#fff;animation:pulse 1s infinite}
+.wbar .wl{padding:5px 9px;font-size:12px;color:var(--mute)}
+.wbar .wsp{flex:1}
+.inkslot.fld{margin:6px 0 4px}
+@media print{.wbar{display:none!important}}
 #toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 </style>
@@ -688,12 +696,34 @@ const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;
 const voiceOK=()=>!!SRc&&ST('voiceOn',true)!==false;
 let rec=null,lastField=null;
 document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('textarea,input:not([type]),input[type=text],input[type=search]'))lastField=t});
-function listen(field,btn,done){if(!SRc){toast('Voice typing is not supported in this browser. Try Chrome.');return}
- if(rec){rec.stop();return}rec=new SRc();rec.lang=ST('voiceLang','hi-IN');rec.interimResults=false;rec.maxAlternatives=1;
- const fab=document.getElementById('micfab');const on=x=>{[btn,fab].forEach(b=>b&&b.classList.toggle('listening',x))};on(true);toast('Listening… speak now');
- rec.onresult=e=>{const txt=e.results[0][0].transcript.trim();if(done){done(txt);return}if(!field)return;const v=field.value;field.value=(v&&!/\s$/.test(v)?v+' ':v)+txt;field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()};
+function listen(field,btn,done,cont){if(!SRc){toast('Voice typing is not supported in this browser. Try Chrome.');return}
+ if(rec){rec.stop();return}rec=new SRc();rec.lang=ST('voiceLang','hi-IN');rec.interimResults=false;rec.maxAlternatives=1;if(cont&&!done)rec.continuous=true;
+ const fab=document.getElementById('micfab');const on=x=>{[btn,fab].forEach(b=>b&&b.classList.toggle('listening',x))};on(true);toast(cont?'Listening… speak, then tap 🎤 again to stop':'Listening… speak now');
+ rec.onresult=e=>{const txt=(cont&&!done?[...e.results].slice(e.resultIndex).filter(r=>r.isFinal).map(r=>r[0].transcript).join(' '):e.results[0][0].transcript).trim();if(!txt)return;if(done){done(txt);return}if(!field)return;const v=field.value;field.value=(v&&!/\s$/.test(v)?v+' ':v)+txt;field.dispatchEvent(new Event('input',{bubbles:true}));field.focus()};
  rec.onerror=e=>{toast(e.error==='not-allowed'?'Allow microphone access to use voice typing.':'Could not hear clearly. Try again.')};
  rec.onend=()=>{on(false);rec=null};try{rec.start()}catch(e){on(false);rec=null}}
+/* type · pen · speak on every writing box */
+const penOpen=new Set();
+const vLabel=()=>ST('voiceLang','hi-IN')==='en-IN'?'English':'हिंदी';
+function fldKey(t){const d=t.dataset;if(d.dayf!=null)return 'fld:day:'+curDate+':'+d.dayf;if(d.revf)return 'fld:rev:'+d.revf.replace('|',':');if(d.about)return 'fld:about:'+d.about;if(d.pagetxt)return 'page:'+d.pagetxt;return ''}
+function mountSlot(sl){const r=sl.dataset.ref;const ink=inks[r]||(inks[r]=makeInk(r,Number(sl.dataset.h),sl.dataset.paper));sl.appendChild(ink.el);ink.sync();requestAnimationFrame(()=>ink.layout())}
+function penSlot(t,key,show){let sl=t.parentNode.querySelector(':scope > .inkslot.fld[data-ref="'+key+'"]');
+ if(show&&!sl){sl=document.createElement('div');sl.className='inkslot fld';sl.dataset.ref=key;sl.dataset.h='340';sl.dataset.paper='lined';t.after(sl);mountSlot(sl)}
+ if(!show&&sl)sl.remove()}
+function enhanceEntries(){if(ST('entryBar',true)===false)return;
+ document.querySelectorAll('#view textarea.note,#view textarea[data-about],#view textarea[data-pagetxt]').forEach(t=>{
+  if(t.previousElementSibling&&t.previousElementSibling.classList.contains('wbar'))return;const key=fldKey(t);if(!key)return;
+  const isPage=key.startsWith('page:');const ink=byId('ink-'+key);const hasInk=!isPage&&ink&&ink.strokes&&ink.strokes.length;if(hasInk)penOpen.add(key);
+  const b=document.createElement('div');b.className='wbar';b.dataset.key=key;
+  b.innerHTML='<button type="button" data-wb="type" class="'+(penOpen.has(key)?'':'on')+'">⌨️ Type</button><button type="button" data-wb="pen" class="'+(penOpen.has(key)?'on':'')+'">🖊 '+(isPage?'Pen below':'Pen')+'</button>'+(voiceOK()?'<button type="button" data-wb="mic">🎤 Speak</button><button type="button" class="wl" data-vlang title="Voice language">'+vLabel()+'</button>':'');
+  t.before(b);if(!isPage&&penOpen.has(key))penSlot(t,key,true)})}
+document.addEventListener('click',e=>{const w=e.target.closest('[data-wb],[data-vlang]');if(!w)return;e.preventDefault();e.stopPropagation();
+ if(w.hasAttribute('data-vlang')){const nv=ST('voiceLang','hi-IN')==='en-IN'?'hi-IN':'en-IN';setSetting({voiceLang:nv});settings();window.__setu_settings={...(window.__setu_settings||{}),voiceLang:nv};document.querySelectorAll('[data-vlang]').forEach(x=>x.textContent=vLabel());toast(nv==='en-IN'?'Voice: English':'आवाज़: हिंदी');return}
+ const bar=w.closest('.wbar');const key=bar.dataset.key;const t=bar.nextElementSibling;if(!t||t.tagName!=='TEXTAREA')return;const a=w.dataset.wb;
+ if(a==='type'){penOpen.delete(key);if(!key.startsWith('page:'))penSlot(t,key,false);bar.querySelector('[data-wb=type]').classList.add('on');bar.querySelector('[data-wb=pen]').classList.remove('on');t.focus();return}
+ if(a==='pen'){if(key.startsWith('page:')){const sl=document.querySelector('.inkslot[data-ref="'+key+'"]');sl&&sl.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const on=!penOpen.has(key);on?penOpen.add(key):penOpen.delete(key);penSlot(t,key,on);w.classList.toggle('on',on);bar.querySelector('[data-wb=type]').classList.toggle('on',!on);return}
+ if(a==='mic'){listen(t,w,null,true)}},true);
 function speakTask(){listen(null,null,txt=>{if(!txt)return;save({k:'task',title:txt.charAt(0).toUpperCase()+txt.slice(1),due:location.hash.startsWith('#day')?curDate:today(),area:'Personal',pri:'Medium'});toast('To-do added: '+txt)})}
 /* ---------- holidays (India) ---------- */
 const HOL27={'2027-01-14':'Makar Sankranti','2027-01-15':'Pongal · Guru Gobind Singh Jayanti','2027-02-11':'Vasant Panchami','2027-03-06':'Maha Shivratri','2027-03-10':'Id-ul-Fitr','2027-03-22':'Holika Dahan','2027-03-23':'Holi','2027-03-26':'Good Friday','2027-04-07':'Navratri begins · Gudi Padwa · Ugadi','2027-04-15':'Ram Navami','2027-04-19':'Mahavir Jayanti','2027-05-17':'Id-ul-Zuha (Bakrid)','2027-05-20':'Buddha Purnima','2027-06-16':'Muharram','2027-08-15':'Milad-un-Nabi','2027-08-17':'Raksha Bandhan','2027-08-25':'Janmashtami','2027-09-04':'Ganesh Chaturthi','2027-09-12':'Onam','2027-10-09':'Dussehra','2027-10-18':'Karwa Chauth','2027-10-29':'Diwali','2027-10-30':'Govardhan Puja','2027-10-31':'Bhai Dooj','2027-11-04':'Chhath Puja','2027-11-14':'Guru Nanak Jayanti'};
@@ -985,6 +1015,7 @@ V.notebook=()=>{const ps=of_('page').sort((a,b)=>(b.at||0)-(a.at||0));
 };
 V.page=()=>{const p=byId(pageId);if(!p)return `<p>${empty('This page was deleted.')}</p><button class="btn" data-go="notebook">Back to notebook</button>`;
  return `<div class="tools"><button class="navbtn" data-go="notebook" aria-label="Back to notebook">‹</button><input class="ptitle" data-live data-pagef="${p.id}" value="${esc(p.title||'')}" placeholder="Page title"><button class="ribbon ${p.bm?'on':''}" id="bmpage" aria-label="Bookmark this page">🔖</button><button class="btn sm" id="delpage" style="color:var(--red)">Delete page</button></div>
+ <textarea class="note" data-live data-pagetxt="${p.id}" rows="3" placeholder="Type or speak notes for this page. Use your pen on the page below.">${esc(p.txt||'')}</textarea>
  <div class="inkslot" data-ref="page:${p.id}" data-h="1300" data-paper="${esc(p.paper||'dot')}"></div>`;
 };
 function drawPreviews(){document.querySelectorAll('canvas[data-prev]').forEach(c=>{const d=byId('ink-'+c.dataset.prev);const x=c.getContext('2d');x.clearRect(0,0,300,400);if(!d)return;x.save();x.scale(.3,.3);(d.strokes||[]).forEach(s=>drawS(x,parseS(s)));x.restore()})}
@@ -1394,6 +1425,7 @@ document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;
  if(t.id==='ctq'){ctQ=t.value.trim().toLowerCase();clearTimeout(tms.ct);tms.ct=setTimeout(()=>{render();const e=$('#ctq');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},250)}
  if(ds.revf){const [id,f]=ds.revf.split('|'),v=t.value;later(ds.revf,()=>{const r=byId(id);save({...(r||{k:'review',id}),id,[f]:v},true)})}
  if(ds.pagef){const id=ds.pagef,v=t.value;later('p'+id,()=>{const p=byId(id);if(p)save({...p,title:v},true)})}
+ if(ds.pagetxt){const id=ds.pagetxt,v=t.value;later('pt'+id,()=>{const p=byId(id);if(p)save({...p,txt:v},true)})}
 });
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='yearSel'){year=Number(t.value);render()}
@@ -1440,7 +1472,7 @@ function render(){
  $('#nav').innerHTML=tabs().map(([k,l,col])=>`<a href="#${k==='day'?'today':k}" style="--c:${col}" ${k===tab?'aria-current="page"':''}>${esc(l)}</a>`).join('');
  const v=$('#view');const sy=scrollY;
  document.querySelectorAll('.inkslot .ink').forEach(n=>n.remove());
- v.innerHTML=V[c]();scrollTo(0,sy);mountInks();loadPotd();if(c==='notebook')drawPreviews();
+ v.innerHTML=V[c]();scrollTo(0,sy);mountInks();enhanceEntries();loadPotd();if(c==='notebook')drawPreviews();
  $('#brand').textContent='Setu';$('#brandsub').textContent='by BMA'+((settings().name||userName)?' · '+(settings().name||userName)+"'s diary":'');if(userPhoto)$('#me').innerHTML=`<img src="${esc(userPhoto)}" alt="" referrerpolicy="no-referrer">`;
  if(innerWidth<900)$('#nav [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
 }
@@ -1493,6 +1525,7 @@ V.settings=()=>{const s=settings(),sec=Array.isArray(s.sections)?s.sections:SECS
   <p style="color:var(--mute);font-size:13px;margin:8px 0 0">Reminders ring while Setu is open, even in another tab or minimised. Phones may pause apps that are fully closed, so keep Setu open in the background on reminder days.</p>`)}
  ${card('Voice typing',SRc?`${srow('Speak to type','A 🎤 button on every page and in each form',tog('voiceOn',true))}
   ${srow('Language','',seg('voiceLang',[['hi-IN','हिंदी'],['en-IN','English (India)']],'hi-IN'))}
+  ${srow('Type · Pen · Speak bar','Show the ⌨️ 🖊 🎤 buttons above every writing box (notes, gratitude, reflections, notebook pages)',tog('entryBar',true))}
   <p style="color:var(--mute);font-size:13px;margin:8px 0 0">Tap a box, then tap 🎤 and speak. Your browser (Chrome or Safari) turns speech into text, which may use Google’s or Apple’s speech service.</p>`:empty('Voice typing is not supported in this browser. Use Chrome on Android or a laptop, or Safari on iPhone.'))}
  ${card('Day page sections',`<p style="margin:0 0 6px;color:var(--mute);font-size:14px">Turn sections on or off and use the arrows to change the order.</p><div class="ordl">${ord.map((k,i)=>{const l=(DCARDS.find(x=>x[0]===k)||[k,k])[1];return `<div class="row"><span class="t">${esc(l)}</span><button class="mv" data-dc="${k}|up" aria-label="Move up" ${i===0?'disabled':''}>↑</button><button class="mv" data-dc="${k}|down" aria-label="Move down" ${i===ord.length-1?'disabled':''}>↓</button><button class="tog" data-dc="${k}|off" aria-pressed="true" aria-label="Hide ${esc(l)}"></button></div>`}).join('')}${hidC.map(([k,l])=>`<div class="row off"><span class="t">${esc(l)}</span><button class="tog" data-dc="${k}|on" aria-pressed="false" aria-label="Show ${esc(l)}"></button></div>`).join('')}</div><div class="quickrow"><button class="btn sm" data-dc="_|reset">Reset to default</button></div>`)}
  ${card('Calendar & time',`${srow('Week starts on','',seg('weekStart',[['1','Monday'],['0','Sunday']],'1'))}
